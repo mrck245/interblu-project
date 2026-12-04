@@ -113,7 +113,12 @@ watchEffect(() => {
         <section v-if="relatedPosts.length" class="related">
           <h2>{{ t('game.updates') }}</h2>
           <div class="related__grid">
-            <PostCard v-for="post in relatedPosts" :key="post.slug" :post="post" />
+            <PostCard
+              v-for="post in relatedPosts"
+              :key="post.slug"
+              :post="post"
+              :show-project="false"
+            />
           </div>
         </section>
       </div>

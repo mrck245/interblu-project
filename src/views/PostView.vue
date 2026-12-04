@@ -2,13 +2,15 @@
 import { computed, watchEffect } from 'vue'
 import { useRoute } from 'vue-router'
 import NotFoundView from './NotFoundView.vue'
-import { getPost } from '@/lib/devlog'
+import { getPost, postTheme } from '@/lib/devlog'
 import { getGame } from '@/data/games'
+import { getTool } from '@/data/tools'
 import { t, localePath, localeInfo } from '@/i18n'
 
 const route = useRoute()
 const post = computed(() => getPost(route.params.slug))
 const game = computed(() => (post.value?.game ? getGame(post.value.game) : null))
+const tool = computed(() => getTool(post.value?.tool))
 
 watchEffect(() => {
   if (post.value) document.title = `${post.value.title} · ${t('brand')}`
@@ -18,8 +20,8 @@ watchEffect(() => {
 <template>
   <NotFoundView v-if="!post" />
 
-  <div v-else class="tone-updates tono-pagina">
-    <!-- Tono claro de "Últimas actualizaciones" del inicio (ver MASTER.md, Superficies) -->
+  <div v-else class="tono-pagina" :class="postTheme(post) ?? 'tone-updates'">
+    <!-- Paleta del panel de su juego o de software (ver MASTER.md, Superficies) -->
     <article class="container post">
       <RouterLink :to="localePath('/devlog')" class="back"
         ><span class="arrow" aria-hidden="true">←</span> {{ t('devlog.back') }}</RouterLink
@@ -31,6 +33,9 @@ watchEffect(() => {
         <h1 :lang="localeInfo(post.locale).htmlLang">{{ post.title }}</h1>
         <RouterLink v-if="game" :to="localePath(`/juegos/${game.slug}`)" class="badge">{{
           game.title
+        }}</RouterLink>
+        <RouterLink v-if="tool" :to="localePath('/software')" class="badge">{{
+          tool.title
         }}</RouterLink>
         <p v-if="post.isFallback" class="fallback">{{ t('devlog.onlySpanish') }}</p>
       </header>

@@ -70,10 +70,14 @@ Los valores están en `src/assets/main.css` (tokens `--tone-*`), y las clases `.
 | Últimas actualizaciones | `--tone-updates` | `#78b9ce` (+45 % blanco) | **azul marino** 6.19:1 (el blanco no cumple) |
 | Software y Otros juegos | `--tone-projects` | `#07688a` (+30 % azul marino) | blanco 6.26:1 |
 
-Decisión del usuario (2026-11-19): el devlog (la lista y cada entrada) usa el mismo tono claro que "Últimas actualizaciones"
+Decisión del usuario (2026-11-19): la lista del devlog usa el mismo tono claro que "Últimas actualizaciones"
 (clase `.tone-updates` en toda la página): fondo `#78b9ce`, texto azul marino y tarjetas `--tone-updates-card`.
 
 Decisión del usuario (2026-12-04): la página de software usa el fondo de Pixelatto, `--software-bg` (`#110d22`), con la clase `.tone-software`, también en el footer.
+
+Decisión del usuario (2026-12-04): las tarjetas del devlog llevan los colores de su proyecto en versión clara, más una etiqueta con el nombre:
+TULIPS en lila y negro, Pixelatto en verde y azul morado (tokens `--post-*`, clases `.post-<slug>`). En la ficha de un juego no se aplica.
+La página de cada entrada usa la paleta oscura de su panel: la ficha del juego (`theme-tulips`) o la página de software (`tone-software`), también en el footer.
 
 El resto de páginas siguen con un único fondo turquesa.
 

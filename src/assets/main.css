@@ -63,6 +63,13 @@
   --software-bg: #110d22;
   --software-badge: #3b3170; /* etiquetas (el azul marino no se distingue de este fondo) */
 
+  /* Tarjetas del devlog: versión clara de los colores de cada proyecto */
+  --post-tulips: #e2dafc; /* lila del logo, aclarado · texto negro */
+  --post-tulips-badge: var(--tulips-black); /* con el nombre en lila */
+  --post-pixelatto: #cff4df; /* verde de Pixelatto, aclarado · texto en su azul morado */
+  --post-pixelatto-badge: var(--software-bg); /* con el nombre en verde */
+  --pixelatto-green: #3ddc84;
+
   /* Efecto "foco" del inicio */
   --dur-spotlight: 700ms;
   --spotlight-dim: rgb(
@@ -311,6 +318,38 @@ a {
   border-top: 1px solid var(--border);
 }
 
+/* ---------- Entradas del devlog por proyecto: clase .post-<slug> ---------- */
+.post-tulips {
+  background: var(--post-tulips);
+  color: var(--tulips-black);
+  --surface: var(--post-tulips);
+  --text: var(--tulips-black);
+  --heading: var(--tulips-black);
+  --text-muted: rgb(0 0 0 / 0.75);
+  --border: rgb(0 0 0 / 0.2);
+  --border-strong: var(--tulips-black);
+  --focus: var(--tulips-black);
+}
+.post-pixelatto {
+  background: var(--post-pixelatto);
+  color: var(--software-bg);
+  --surface: var(--post-pixelatto);
+  --text: var(--software-bg);
+  --heading: var(--software-bg);
+  --text-muted: rgb(17 13 34 / 0.8);
+  --border: rgb(17 13 34 / 0.2);
+  --border-strong: var(--software-badge);
+  --focus: var(--software-bg);
+}
+.post-tulips .badge {
+  background: var(--post-tulips-badge);
+  color: var(--tulips-purple);
+}
+.post-pixelatto .badge {
+  background: var(--post-pixelatto-badge);
+  color: var(--pixelatto-green);
+}
+
 /* ---------- Efecto "foco" (inicio) ----------
    Registrar los tokens de color permite que el navegador ANIME su cambio:
    así la sección pasa del tono normal al tema del juego de forma suave. */
@@ -404,6 +443,9 @@ a {
 }
 .theme-tulips a:hover {
   color: var(--tulips-purple);
+}
+.theme-tulips a.badge:hover {
+  color: var(--tulips-black);
 }
 .theme-tulips .btn,
 .theme-tulips .btn--ghost {
@@ -499,6 +541,10 @@ a {
 .prose img {
   border-radius: var(--radius);
   margin: 1.5rem 0;
+}
+/* imágenes con el mismo fondo que la página */
+:is(.tone-software, .theme-tulips) .prose img {
+  border: 1px solid var(--border);
 }
 .prose blockquote {
   margin: 1.5rem 0;

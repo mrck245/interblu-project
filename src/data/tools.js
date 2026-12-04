@@ -26,6 +26,8 @@ export const tools = [
   },
 ]
 
+export const getTool = (slug) => tools.find((tool) => tool.slug === slug)
+
 /** Devuelve la herramienta con sus textos en el idioma activo (usar dentro de un `computed`). */
 export function localizeTool(tool) {
   const text = (key) => t(`toolsData.${tool.slug}.${key}`)

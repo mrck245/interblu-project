@@ -1,35 +1,52 @@
 <script setup>
+import { computed } from 'vue'
+import { getGame } from '@/data/games'
+import { getTool } from '@/data/tools'
 import { t, localePath } from '@/i18n'
 
-defineProps({
+const props = defineProps({
   post: { type: Object, required: true },
   // Nivel del título según la página, para no saltar niveles (h1 → h3)
   headingLevel: { type: Number, default: 3 },
+  // Colores y etiqueta del juego o la herramienta (sobra en la ficha del propio juego)
+  showProject: { type: Boolean, default: true },
 })
+
+const project = computed(() =>
+  props.showProject ? (getGame(props.post.game) ?? getTool(props.post.tool)) : null,
+)
 </script>
 
 <template>
-  <RouterLink :to="localePath(`/devlog/${post.slug}`)" class="post-card">
+  <RouterLink
+    :to="localePath(`/devlog/${post.slug}`)"
+    class="post-card"
+    :class="project && `post-${project.slug}`"
+  >
     <time v-if="post.date" :datetime="post.date.toISOString().slice(0, 10)">
       {{ post.dateLabel }}
     </time>
     <component :is="`h${headingLevel}`" class="post-card__title">{{ post.title }}</component>
     <p v-if="post.summary">{{ post.summary }}</p>
-    <span class="post-card__more" aria-hidden="true"
-      >{{ t('common.readMore') }} <span class="arrow">→</span></span
-    >
+    <span class="post-card__foot">
+      <span class="post-card__more" aria-hidden="true"
+        >{{ t('common.readMore') }} <span class="arrow">→</span></span
+      >
+      <span v-if="project" class="badge">{{ project.title }}</span>
+    </span>
   </RouterLink>
 </template>
 
 <style scoped>
 .post-card {
-  display: block;
+  display: flex;
+  flex-direction: column;
   padding: 1.5rem 1.6rem;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   text-decoration: none;
-  color: inherit;
+  color: var(--text);
   transition:
     border-color var(--dur) var(--ease-out),
     transform var(--dur) var(--ease-out);
@@ -51,6 +68,14 @@ time {
 p {
   margin: 0 0 0.75rem;
   color: var(--text-muted);
+}
+.post-card__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: auto;
 }
 .post-card__more {
   font-weight: 600;

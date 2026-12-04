@@ -4,15 +4,17 @@ import { socials, contactEmail } from '@/data/socials'
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import { getGame } from '@/data/games'
+import { getPost, postTheme } from '@/lib/devlog'
 import { t, localePath } from '@/i18n'
 
 const year = new Date().getFullYear()
 
 // En la ficha de un juego con tema propio (p. ej. TULIPS), el footer adopta ese tema.
-// En la página de software, usa su mismo fondo.
+// En la página de software y en las entradas del devlog, usa su mismo fondo.
 const route = useRoute()
 const themeClass = computed(() => {
   if (route.name === 'software') return 'tone-software'
+  if (route.name === 'post') return postTheme(getPost(route.params.slug))
   const theme = route.name === 'game' && getGame(route.params.slug)?.theme
   return theme ? `theme-${theme}` : null
 })

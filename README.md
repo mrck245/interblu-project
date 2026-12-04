@@ -39,6 +39,7 @@ Aquí va el texto en **Markdown**.
 ```
 
 `game` es opcional: si coincide con el `slug` de un juego, la entrada aparece en la página de ese juego.
+Para una herramienta, usa `tool` (por ejemplo, `tool: pixelatto`): la tarjeta toma sus colores y su etiqueta.
 Las imágenes para las entradas van en `public/devlog/` y se usan como `![descripción](/devlog/imagen.png)`.
 
 ### Nuevo juego o cambios en uno existente

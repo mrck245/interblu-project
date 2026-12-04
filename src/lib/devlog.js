@@ -7,6 +7,7 @@
 // date: 2026-11-12
 // summary: Una frase que aparece en la lista.
 // game: tulips            (opcional, enlaza la entrada con un juego)
+// tool: pixelatto         (opcional, lo mismo con una herramienta)
 // ---
 //
 // - El slug (la URL) es el nombre del archivo sin ".md" y debe ser igual en todos los idiomas.
@@ -16,6 +17,7 @@
 import { computed, reactive } from 'vue'
 import { marked } from 'marked'
 import { locale, formatDate, DEFAULT_LOCALE } from '@/i18n'
+import { getGame } from '@/data/games'
 
 const spanishFiles = import.meta.glob('../content/devlog/es/*.md', {
   query: '?raw',
@@ -54,6 +56,7 @@ function parsePost(path, raw, code) {
     title: meta.title ?? slug,
     summary: meta.summary ?? '',
     game: meta.game ?? null,
+    tool: meta.tool ?? null,
     date: meta.date ? new Date(`${meta.date}T12:00:00`) : null,
     html: marked.parse(body),
   }
@@ -92,5 +95,12 @@ export const posts = computed(() => {
     }))
     .sort((a, b) => (b.date?.getTime() ?? 0) - (a.date?.getTime() ?? 0))
 })
+
+/** Clase de color de una entrada: la paleta de la ficha de su juego o de la página de software. */
+export function postTheme(post) {
+  if (post?.tool) return 'tone-software'
+  const theme = getGame(post?.game)?.theme
+  return theme ? `theme-${theme}` : null
+}
 
 export const getPost = (slug) => posts.value.find((p) => p.slug === slug)

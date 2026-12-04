@@ -136,6 +136,8 @@ export default {
       ],
     },
     'foreign-waltz': {
+      // Adaptación provisional del título
+      localTitle: 'विदेशी वाल्ट्ज़',
       release: '',
       summary: 'प्रोटोटाइप चरण में परियोजना।',
       description: [

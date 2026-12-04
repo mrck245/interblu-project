@@ -140,6 +140,8 @@ export default {
       ],
     },
     'foreign-waltz': {
+      // Adaptación provisional del título
+      localTitle: 'Vals extranjero',
       release: '',
       summary: 'Proyecto en fase de prototipo.',
       description: [

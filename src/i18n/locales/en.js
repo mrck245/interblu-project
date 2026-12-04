@@ -136,6 +136,8 @@ export default {
       ],
     },
     'foreign-waltz': {
+      // Adaptación provisional del título (vacía: el original ya está en inglés)
+      localTitle: '',
       release: '',
       summary: 'Project in the prototype stage.',
       description: [

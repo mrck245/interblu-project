@@ -84,7 +84,8 @@ export function localizeGame(game) {
   return {
     ...game,
     status: t(`common.statuses.${game.status}`),
-    localTitle: text('localTitle'), // nombre en el idioma local (opcional)
+    // Nombre en el idioma local (opcional): si falta, t() devuelve la clave y no se muestra
+    localTitle: text('localTitle').startsWith('gamesData.') ? '' : text('localTitle'),
     release: text('release'),
     summary: text('summary'),
     description: text('description'),

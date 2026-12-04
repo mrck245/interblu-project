@@ -135,6 +135,8 @@ export default {
       ],
     },
     'foreign-waltz': {
+      // Adaptación provisional del título
+      localTitle: 'فالس أجنبي',
       release: '',
       summary: 'مشروع في مرحلة النموذج الأولي.',
       description: ['Foreign Waltz في مرحلة النموذج الأولي. سننشر مستجدات التقدّم في سجل التطوير.'],

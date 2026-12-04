@@ -137,6 +137,8 @@ export default {
       ],
     },
     'foreign-waltz': {
+      // Adaptación provisional del título
+      localTitle: 'Fremder Walzer',
       release: '',
       summary: 'Projekt im Prototypstadium.',
       description: [

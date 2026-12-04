@@ -136,6 +136,8 @@ export default {
       ],
     },
     'foreign-waltz': {
+      // Adaptación provisional del título
+      localTitle: 'Valsa estrangeira',
       release: '',
       summary: 'Projeto em fase de protótipo.',
       description: ['Foreign Waltz está em fase de protótipo. Publicaremos os avanços no devlog.'],

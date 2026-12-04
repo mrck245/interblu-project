@@ -136,6 +136,8 @@ export default {
       ],
     },
     'foreign-waltz': {
+      // Adaptación provisional del título
+      localTitle: '異国のワルツ',
       release: '',
       summary: 'プロトタイプ段階のプロジェクトです。',
       description: ['Foreign Waltz は現在プロトタイプ段階です。進捗は開発ブログでお知らせします。'],

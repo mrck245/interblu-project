@@ -135,6 +135,8 @@ export default {
       ],
     },
     'foreign-waltz': {
+      // Adaptación provisional del título
+      localTitle: '이국의 왈츠',
       release: '',
       summary: '프로토타입 단계의 프로젝트입니다.',
       description: [

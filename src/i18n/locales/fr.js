@@ -137,6 +137,8 @@ export default {
       ],
     },
     'foreign-waltz': {
+      // Adaptación provisional del título
+      localTitle: 'Valse étrangère',
       release: '',
       summary: 'Projet en phase de prototype.',
       description: [

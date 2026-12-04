@@ -134,6 +134,8 @@ export default {
       ],
     },
     'foreign-waltz': {
+      // Adaptación provisional del título
+      localTitle: '异国圆舞曲',
       release: '',
       summary: '处于原型阶段的项目。',
       description: ['Foreign Waltz 目前处于原型阶段。我们会在开发日志中发布进展。'],

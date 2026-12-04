@@ -36,3 +36,5 @@ Each mode has its own records page: single player, co-op, impossible solo, impos
 ## Skins
 
 You can choose how your character looks, and in multiplayer each player picks their own.
+
+![Menu for choosing the character’s look](/devlog/tulips-skins.webp)

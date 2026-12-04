@@ -64,7 +64,11 @@ watchEffect(() => {
               >
                 {{ link.label }}
               </a>
-              <p v-for="link in game.links.filter((l) => l.note)" :key="`note-${link.url}`" class="link-note">
+              <p
+                v-for="link in game.links.filter((l) => l.note)"
+                :key="`note-${link.url}`"
+                class="link-note"
+              >
                 {{ link.note }}
               </p>
               <p v-if="!game.links.length" class="soon">
@@ -83,7 +87,20 @@ watchEffect(() => {
               target="_blank"
               rel="noopener"
             >
-              <img :src="shot.src" :alt="shot.alt" loading="lazy" width="1920" height="1080" />
+              <picture>
+                <source
+                  v-if="shot.still"
+                  :srcset="shot.still"
+                  media="(prefers-reduced-motion: reduce)"
+                />
+                <img
+                  :src="shot.src"
+                  :alt="shot.alt"
+                  loading="lazy"
+                  :width="shot.width"
+                  :height="shot.height"
+                />
+              </picture>
             </a>
           </div>
         </div>
@@ -187,7 +204,13 @@ watchEffect(() => {
 
 .gallery {
   display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 1rem;
+  align-items: start;
+}
+/* La primera captura va a todo el ancho */
+.gallery a:first-child {
+  grid-column: 1 / -1;
 }
 .gallery img {
   width: 100%;

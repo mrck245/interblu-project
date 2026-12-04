@@ -4,9 +4,10 @@ export default {
   brand: 'Interblü',
   meta: {
     description:
-      'Interblü, an independent video game studio in Chiriquí, Panama. Projects and development log.',
+      'Interblü, an independent studio in Chiriquí, Panama. Video games and tools for creators.',
     home: 'Home',
-    games: 'Projects',
+    games: 'Games',
+    software: 'Software',
     devlog: 'Devlog',
     about: 'About',
     contact: 'Contact',
@@ -15,6 +16,7 @@ export default {
   nav: {
     home: 'Home',
     games: 'Games',
+    software: 'Software',
     devlog: 'Devlog',
     about: 'About',
     contact: 'Contact',
@@ -25,7 +27,7 @@ export default {
     language: 'Language',
   },
   footer: {
-    tagline: 'Independent video game studio.',
+    tagline: 'Video games and tools for creators.',
     location: 'Chiriquí, Panama.',
     rights: 'All rights reserved.',
   },
@@ -34,32 +36,39 @@ export default {
     release: 'Release',
     status: 'Status',
     statuses: {
+      available: 'Available',
       inDevelopment: 'In development',
       prototype: 'Prototype',
     },
   },
   home: {
-    eyebrow: 'Independent video game studio',
-    title: 'We make video games with their own identity.',
-    lead: 'Interblü is an independent studio based in Chiriquí, Panama. Here we share information about our projects and a record of their development.',
-    ctaProjects: 'View projects',
-    ctaDevlog: 'View devlog',
+    eyebrow: 'Independent studio',
+    title: 'We make video games and tools for creators.',
+    lead: 'Interblü is an independent studio based in Chiriquí, Panama. Here we share our games, our software and a record of their development.',
+    ctaGames: 'View games',
+    ctaSoftware: 'View software',
     scrollHint: 'Go to the next section',
-    featuredEyebrow: 'Main project',
+    featuredEyebrow: 'Main game',
     viewSheet: 'View {title} details',
     updatesEyebrow: 'Devlog',
     updatesTitle: 'Latest updates',
     viewAll: 'View all',
     catalogEyebrow: 'Catalog',
-    otherTitle: 'Other projects',
+    otherTitle: 'Other games',
   },
   games: {
     eyebrow: 'Catalog',
-    title: 'Projects',
+    title: 'Games',
     lead: 'Games by Interblü, in development and in the prototype stage.',
   },
+  software: {
+    eyebrow: 'Software',
+    title: 'Tools for creators',
+    lead: 'Software by Interblü for people who make video games, digital art and other projects.',
+    open: 'Open {title}',
+  },
   game: {
-    back: 'All projects',
+    back: 'All games',
     downloadDemo: 'Download the free demo on itch.io',
     demoTitle: 'Playable demo',
     demoPlay: 'Play the demo',
@@ -83,8 +92,8 @@ export default {
     eyebrow: 'About',
     title: 'About Interblü',
     paragraphs: [
-      'Interblü is an independent video game studio founded in October 2025 in Chiriquí, Panama. It began as a software development brand and, since 2026, has been dedicated exclusively to video games.',
-      'Our goal is to create games with a clear artistic identity and a carefully crafted experience. We document development openly in our devlog so that players and collaborators can follow the progress of each project.',
+      'Interblü is an independent studio founded in October 2025 in Chiriquí, Panama. We develop video games and software tools for creators.',
+      'Our goal is to create games with a clear artistic identity and tools that are useful and easy to use. We document development openly in our devlog so that players, creators and collaborators can follow the progress of each project.',
     ],
     teamTitle: 'Team',
     roles: {
@@ -95,7 +104,7 @@ export default {
   contact: {
     eyebrow: 'Contact',
     title: 'Contact channels',
-    lead: 'For inquiries, collaboration proposals or feedback on our games, you can reach us by email or through our social media.',
+    lead: 'For inquiries, collaboration proposals or feedback on our games and tools, you can reach us by email or through our social media.',
     email: 'Email',
     social: 'Social media',
   },
@@ -118,8 +127,12 @@ export default {
       features: ['Hand-made pixel art', '60 languages', 'Free-for-all mode'],
       screenshots: [
         'TULIPS title screen',
-        'Character on a path between grass and purple tulips',
+        'The character shoots at frogs in the meadow',
+        'A wave of green and pink frogs in a lilac field',
+        'Level complete: the portal opens',
+        'Menu for choosing the character’s look',
         'The same path with a pale cream-toned palette',
+        'A group of frogs surrounding the character in the lilac field',
       ],
     },
     'foreign-waltz': {
@@ -134,6 +147,21 @@ export default {
         'Map of a town with houses, trees and a police station',
         'A crossroads with a roundabout',
       ],
+    },
+  },
+  toolsData: {
+    pixelatto: {
+      localTitle: '',
+      summary:
+        'Turns a TTF or OTF font into a pixel art font while keeping the ligatures, accents and joined letters of its script.',
+      features: [
+        'Runs in the browser, nothing to install',
+        'Your font never leaves your device',
+        'Latin, Arabic, Japanese, Hindi and other scripts',
+        'Download as TTF',
+      ],
+      coverAlt: 'Pixelatto: the word “pixel” in six scripts, in its original font and in pixel art',
+      demoAlt: 'Converting a font in Pixelatto, from the “Convert” button to the result',
     },
   },
 }

@@ -11,9 +11,9 @@ Los tokens viven en `src/assets/main.css`; este documento explica cómo usarlos.
 
 ## Producto
 
-- **Tipo:** web de estudio independiente de videojuegos: catálogo de juegos + devlog.
+- **Tipo:** web de estudio independiente de videojuegos y herramientas para creadores: catálogo de juegos + software + devlog.
 - **Stack:** Vue 3 + Vite + vue-router, sitio estático; contenido en Markdown (`src/content/devlog`) y `src/data/games.js`.
-- **Patrón:** Content First. Hero de texto → juego destacado → últimas actualizaciones → otros proyectos (cada una con su tono, ver Superficies).
+- **Patrón:** Content First. Hero (texto + muestra de un juego y una herramienta) → juego destacado → software → últimas actualizaciones → otros juegos (cada una con su tono, ver Superficies).
 
 ## Color
 
@@ -65,13 +65,15 @@ Los valores están en `src/assets/main.css` (tokens `--tone-*`), y las clases `.
 
 | Sección | Token | Color | Texto |
 |---|---|---|---|
-| Desarrollamos videojuegos | `--tone-hero` | `#0a7fa6` (fondo general) | blanco 4.57:1 |
-| TULIPS (proyecto principal) | `--tone-featured` | = `--tone-updates` (`#78b9ce`) | **azul marino** 6.19:1 |
+| Portada | `--tone-hero` | `#0a7fa6` (fondo general) | blanco 4.57:1 |
+| TULIPS (juego principal) | `--tone-featured` | = `--tone-updates` (`#78b9ce`) | **azul marino** 6.19:1 |
 | Últimas actualizaciones | `--tone-updates` | `#78b9ce` (+45 % blanco) | **azul marino** 6.19:1 (el blanco no cumple) |
-| Otros proyectos | `--tone-projects` | `#07688a` (+30 % azul marino) | blanco 6.26:1 |
+| Software y Otros juegos | `--tone-projects` | `#07688a` (+30 % azul marino) | blanco 6.26:1 |
 
 Decisión del usuario (2026-11-19): el devlog (la lista y cada entrada) usa el mismo tono claro que "Últimas actualizaciones"
 (clase `.tone-updates` en toda la página): fondo `#78b9ce`, texto azul marino y tarjetas `--tone-updates-card`.
+
+Decisión del usuario (2026-12-04): la página de software usa el fondo de Pixelatto, `--software-bg` (`#110d22`), con la clase `.tone-software`, también en el footer.
 
 El resto de páginas siguen con un único fondo turquesa.
 

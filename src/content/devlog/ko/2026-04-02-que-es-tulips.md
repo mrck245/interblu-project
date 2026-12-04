@@ -7,7 +7,7 @@ game: tulips
 
 오늘 TULIPS 개발을 시작합니다. 이 글에서는 처음 출발한 아이디어를 소개합니다.
 
-<!-- IMAGE: public/devlog/tulips-pradera.gif -->
+![초원에서 개구리를 쏘는 캐릭터](/devlog/tulips-pradera.webp)
 
 ## 아이디어
 

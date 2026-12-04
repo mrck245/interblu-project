@@ -1,6 +1,6 @@
 # Interblü — web del estudio
 
-Sitio estático (Vue 3 + Vite + vue-router) de Interblü, estudio independiente de videojuegos: catálogo de juegos y devlog.
+Sitio estático (Vue 3 + Vite + vue-router) de Interblü, estudio independiente de videojuegos y herramientas para creadores: catálogo de juegos, software y devlog.
 No hay backend. Ver `README.md` para estructura y cómo publicar contenido.
 
 ## Diseño / UI

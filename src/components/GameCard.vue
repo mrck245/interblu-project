@@ -16,7 +16,20 @@ defineProps({
     :class="game.theme && `theme-${game.theme}`"
   >
     <div class="game-card__media">
-      <img :src="game.cover" :alt="game.title" loading="lazy" width="1920" height="1080" />
+      <picture>
+        <source
+          v-if="game.coverClip"
+          :srcset="game.coverClip.still"
+          media="(prefers-reduced-motion: reduce)"
+        />
+        <img
+          :src="game.coverClip?.src ?? game.cover"
+          :alt="game.title"
+          loading="lazy"
+          width="1920"
+          height="1080"
+        />
+      </picture>
     </div>
     <div class="game-card__body">
       <span class="badge">{{ game.status }}</span>

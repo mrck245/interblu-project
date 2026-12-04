@@ -2,11 +2,19 @@
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import GameCard from '@/components/GameCard.vue'
 import PostCard from '@/components/PostCard.vue'
+import ToolFeature from '@/components/ToolFeature.vue'
 import { games, featuredGame, localizeGame } from '@/data/games'
+import { tools, localizeTool } from '@/data/tools'
 import { posts } from '@/lib/devlog'
 import { t, localePath } from '@/i18n'
+import heroGame from '@/assets/games/tulips/play-hero.webp'
+import heroGameStill from '@/assets/games/tulips/still-meadow.webp'
+import heroTool from '@/assets/tools/pixelatto/aa-anim.webp'
+import heroToolStill from '@/assets/tools/pixelatto/aa.webp'
 
 const featured = computed(() => localizeGame(featuredGame))
+const featuredShot = computed(() => featured.value.screenshots[0])
+const featuredTool = computed(() => localizeTool(tools[0]))
 const latestPosts = computed(() => posts.value.slice(0, 3))
 const otherGames = computed(() =>
   games.filter((g) => g.slug !== featuredGame.slug).map(localizeGame),
@@ -45,15 +53,33 @@ function scrollToNext() {
 
 <template>
   <section class="hero panel dimmable" :class="{ 'is-dimmed': spotlit }">
-    <div class="container">
-      <p class="eyebrow">{{ t('home.eyebrow') }}</p>
-      <h1>{{ t('home.title') }}</h1>
-      <p class="lead">{{ t('home.lead') }}</p>
-      <div class="hero__actions">
-        <RouterLink :to="localePath('/juegos')" class="btn">{{ t('home.ctaProjects') }}</RouterLink>
-        <RouterLink :to="localePath('/devlog')" class="btn btn--ghost">{{
-          t('home.ctaDevlog')
-        }}</RouterLink>
+    <div class="container hero__inner">
+      <div>
+        <p class="eyebrow">{{ t('home.eyebrow') }}</p>
+        <h1>{{ t('home.title') }}</h1>
+        <p class="lead">{{ t('home.lead') }}</p>
+        <div class="hero__actions">
+          <RouterLink :to="localePath('/juegos')" class="btn">{{ t('home.ctaGames') }}</RouterLink>
+          <RouterLink :to="localePath('/software')" class="btn btn--ghost">{{
+            t('home.ctaSoftware')
+          }}</RouterLink>
+        </div>
+      </div>
+
+      <!-- Muestra de lo que hace el estudio: un juego y una herramienta -->
+      <div class="hero__art">
+        <RouterLink :to="localePath('/juegos/tulips')" class="hero__game" aria-label="TULIPS">
+          <picture>
+            <source :srcset="heroGameStill" media="(prefers-reduced-motion: reduce)" />
+            <img :src="heroGame" alt="" width="1234" height="1080" />
+          </picture>
+        </RouterLink>
+        <RouterLink :to="localePath('/software')" class="hero__tool" aria-label="Pixelatto">
+          <picture>
+            <source :srcset="heroToolStill" media="(prefers-reduced-motion: reduce)" />
+            <img :src="heroTool" alt="" width="1120" height="600" />
+          </picture>
+        </RouterLink>
       </div>
     </div>
 
@@ -85,10 +111,10 @@ function scrollToNext() {
     <div class="container featured">
       <div class="featured__media">
         <img
-          :src="featured.screenshots[0].src"
-          :alt="featured.screenshots[0].alt"
-          width="1920"
-          height="1080"
+          :src="featuredShot.src"
+          :alt="featuredShot.alt"
+          :width="featuredShot.width"
+          :height="featuredShot.height"
         />
       </div>
       <div>
@@ -108,6 +134,21 @@ function scrollToNext() {
           {{ t('home.viewSheet', { title: featured.title }) }}
         </RouterLink>
       </div>
+    </div>
+  </section>
+
+  <section class="section panel tone-projects dimmable" :class="{ 'is-dimmed': spotlit }">
+    <div class="container">
+      <ToolFeature :tool="featuredTool">
+        <template #eyebrow>
+          <p class="eyebrow">{{ t('software.title') }}</p>
+        </template>
+        <template #actions>
+          <RouterLink :to="localePath('/software')" class="btn btn--ghost">{{
+            t('home.ctaSoftware')
+          }}</RouterLink>
+        </template>
+      </ToolFeature>
     </div>
   </section>
 
@@ -204,6 +245,41 @@ function scrollToNext() {
 .hero .lead {
   margin: 0;
 }
+.hero__inner {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
+}
+/* Dos piezas superpuestas: el juego detrás y la herramienta delante */
+.hero__art {
+  position: relative;
+  padding-block-end: 3.5rem;
+  padding-inline-start: 2.5rem;
+}
+.hero__art a {
+  display: block;
+  overflow: hidden;
+  border-radius: var(--radius);
+  box-shadow: 0 16px 32px rgb(0 20 30 / 0.3);
+  transition: transform var(--dur) var(--ease-out);
+}
+.hero__art a:hover {
+  transform: translateY(-4px);
+}
+.hero__art img {
+  width: 100%;
+}
+.hero__game img {
+  aspect-ratio: 1.1;
+  object-fit: cover;
+}
+.hero__tool {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-start: 0;
+  width: 58%;
+}
 .hero__actions {
   display: flex;
   gap: 0.75rem;
@@ -273,6 +349,16 @@ function scrollToNext() {
 }
 
 @media (max-width: 820px) {
+  .hero__inner {
+    grid-template-columns: 1fr;
+  }
+  .hero__art {
+    max-width: 420px;
+  }
+  /* La portada ya sigue más abajo de la pantalla: el indicador sobra */
+  .scroll-hint {
+    display: none;
+  }
   .featured {
     grid-template-columns: 1fr;
   }

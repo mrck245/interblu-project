@@ -59,6 +59,10 @@
   --tulips-surface: #141414; /* tarjetas dentro del tema */
   --tulips-surface-hover: #1f1f1f;
 
+  /* Página de software: el fondo de Pixelatto · texto blanco 18.9:1 */
+  --software-bg: #110d22;
+  --software-badge: #3b3170; /* etiquetas (el azul marino no se distingue de este fondo) */
+
   /* Efecto "foco" del inicio */
   --dur-spotlight: 700ms;
   --spotlight-dim: rgb(
@@ -128,6 +132,11 @@ img {
   max-width: 100%;
   height: auto;
   display: block;
+}
+
+/* <picture> solo elige el archivo: que no afecte al tamaño de la imagen */
+picture {
+  display: contents;
 }
 
 h1,
@@ -271,6 +280,12 @@ a {
   background: var(--tone-projects);
   --surface: var(--tone-projects-card);
   --surface-hover: var(--tone-projects-card-hover);
+}
+.tone-software {
+  background: var(--software-bg);
+}
+.tone-software .badge {
+  background: var(--software-badge);
 }
 /* Tono claro: el texto pasa a azul marino (el blanco no cumple contraste aquí) */
 .tone-featured,

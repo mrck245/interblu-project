@@ -1,6 +1,7 @@
 # Interblü — web del estudio
 
-Sitio de Interblü, estudio independiente de videojuegos: catálogo de juegos y registro de desarrollo (devlog).
+Sitio de Interblü, estudio independiente de videojuegos y herramientas para creadores: catálogo de juegos,
+software y registro de desarrollo (devlog).
 
 Hecho con Vue 3, Vite y vue-router. No necesita backend: todo el contenido vive en el repositorio.
 
@@ -47,6 +48,12 @@ Las imágenes para las entradas van en `public/devlog/` y se usan como `![descri
   en `src/i18n/locales/<idioma>.js`, dentro de `gamesData.<slug>`. Hay que cambiarlos en los 10 idiomas.
 - Cuando un juego tenga descarga (por ejemplo en itch.io), añade el enlace en `links`.
 
+### Nueva herramienta de software
+
+- Datos fijos (imagen, estado, enlace): `src/data/tools.js`. La imagen va en `src/assets/tools/<slug>/`.
+- Textos: en `src/i18n/locales/<idioma>.js`, dentro de `toolsData.<slug>`, en los 10 idiomas.
+- El inicio muestra la primera de la lista; `/software` las muestra todas.
+
 ### Textos del sitio y traducciones
 
 Todos los textos de la interfaz están en `src/i18n/locales/`, un archivo por idioma, con la misma estructura
@@ -67,7 +74,7 @@ src/
   components/    cabecera, pie, logo, selector de idioma y tarjetas
   content/devlog entradas del devlog en Markdown, una carpeta por idioma
   i18n/          idiomas: lógica (index.js) y textos (locales/<idioma>.js)
-  data/          juegos y redes sociales
+  data/          juegos, software y redes sociales
   lib/devlog.js  carga y convierte las entradas de Markdown
   router/        rutas
   views/         páginas

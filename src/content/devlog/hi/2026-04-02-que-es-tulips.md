@@ -7,7 +7,7 @@ game: tulips
 
 आज TULIPS की शुरुआत हो रही है। इस पोस्ट में हम वह विचार बता रहे हैं जिससे हमने शुरुआत की।
 
-<!-- IMAGE: public/devlog/tulips-pradera.gif -->
+![घास के मैदान में मेंढकों पर निशाना लगाता पात्र](/devlog/tulips-pradera.webp)
 
 ## विचार
 

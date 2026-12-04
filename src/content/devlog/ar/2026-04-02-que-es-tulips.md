@@ -7,7 +7,7 @@ game: tulips
 
 اليوم تبدأ TULIPS. نعرض في هذه التدوينة الفكرة التي انطلقنا منها.
 
-<!-- IMAGE: public/devlog/tulips-pradera.gif -->
+![الشخصية تطلق النار على الضفادع في المرج](/devlog/tulips-pradera.webp)
 
 ## الفكرة
 

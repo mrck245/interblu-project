@@ -7,7 +7,7 @@ game: tulips
 
 Today TULIPS begins. This post is about the idea we started with.
 
-<!-- IMAGE: public/devlog/tulips-pradera.gif -->
+![The character shoots at frogs in the meadow](/devlog/tulips-pradera.webp)
 
 ## The idea
 

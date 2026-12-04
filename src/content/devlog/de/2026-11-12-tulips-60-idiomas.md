@@ -11,6 +11,8 @@ Dies ist ein Update zum aktuellen Stand von TULIPS.
 
 Wir haben **19 neue Sprachen** hinzugefügt. TULIPS ist damit statt in 41 nun in **60 Sprachen** verfügbar. Das Spiel soll Spielerinnen und Spielern aus verschiedenen Regionen vom ersten Tag an zugänglich sein.
 
+![Sprachliste des Spiels](/devlog/tulips-idiomas.webp)
+
 ## Spielmodi
 
 Zusätzlich zum Free-for-all-Modus prüfen wir neue Spielmodi. Details veröffentlichen wir, sobald die Entscheidung gefallen ist.

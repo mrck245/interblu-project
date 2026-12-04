@@ -7,7 +7,7 @@ game: tulips
 
 Hoje começa TULIPS. Este post conta a ideia com que começamos.
 
-<!-- IMAGE: public/devlog/tulips-pradera.gif -->
+![O personagem atira em sapos na pradaria](/devlog/tulips-pradera.webp)
 
 ## A ideia
 

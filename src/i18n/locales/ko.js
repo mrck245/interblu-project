@@ -4,9 +4,10 @@ export default {
   brand: '인터블루',
   meta: {
     description:
-      '인터블루는 파나마 치리키에 있는 인디 게임 스튜디오입니다. 프로젝트와 개발 기록을 소개합니다.',
+      '인터블루는 파나마 치리키에 있는 인디 스튜디오입니다. 게임과 크리에이터를 위한 도구를 개발합니다.',
     home: '홈',
-    games: '프로젝트',
+    games: '게임',
+    software: '소프트웨어',
     devlog: '개발 일지',
     about: '소개',
     contact: '문의',
@@ -15,6 +16,7 @@ export default {
   nav: {
     home: '홈',
     games: '게임',
+    software: '소프트웨어',
     devlog: '개발 일지',
     about: '소개',
     contact: '문의',
@@ -25,7 +27,7 @@ export default {
     language: '언어',
   },
   footer: {
-    tagline: '인디 게임 스튜디오',
+    tagline: '게임과 크리에이터를 위한 도구',
     location: '파나마 치리키',
     rights: 'All rights reserved.',
   },
@@ -34,32 +36,39 @@ export default {
     release: '출시',
     status: '상태',
     statuses: {
+      available: '이용 가능',
       inDevelopment: '개발 중',
       prototype: '프로토타입',
     },
   },
   home: {
-    eyebrow: '인디 게임 스튜디오',
-    title: '고유한 개성을 지닌 게임을 개발합니다.',
-    lead: '인터블루는 파나마 치리키에 기반을 둔 인디 스튜디오입니다. 이곳에서 프로젝트 정보와 개발 기록을 공개합니다.',
-    ctaProjects: '프로젝트 보기',
-    ctaDevlog: '개발 일지 보기',
+    eyebrow: '인디 스튜디오',
+    title: '게임과 크리에이터를 위한 도구를 개발합니다.',
+    lead: '인터블루는 파나마 치리키에 기반을 둔 인디 스튜디오입니다. 이곳에서 게임과 소프트웨어, 그리고 개발 기록을 공개합니다.',
+    ctaGames: '게임 보기',
+    ctaSoftware: '소프트웨어 보기',
     scrollHint: '다음 섹션으로 이동',
-    featuredEyebrow: '대표 프로젝트',
+    featuredEyebrow: '대표 게임',
     viewSheet: '{title} 상세 정보',
     updatesEyebrow: '개발 일지',
     updatesTitle: '최신 소식',
     viewAll: '전체 보기',
     catalogEyebrow: '카탈로그',
-    otherTitle: '다른 프로젝트',
+    otherTitle: '다른 게임',
   },
   games: {
     eyebrow: '카탈로그',
-    title: '프로젝트',
+    title: '게임',
     lead: '개발 중이거나 프로토타입 단계에 있는 인터블루의 게임입니다.',
   },
+  software: {
+    eyebrow: '소프트웨어',
+    title: '크리에이터를 위한 도구',
+    lead: '게임, 디지털 아트 등 다양한 프로젝트를 만드는 분들을 위한 인터블루의 소프트웨어입니다.',
+    open: '{title} 열기',
+  },
   game: {
-    back: '전체 프로젝트',
+    back: '전체 게임',
     downloadDemo: 'itch.io에서 무료 데모 다운로드',
     demoTitle: '플레이 가능한 데모',
     demoPlay: '데모 플레이',
@@ -83,8 +92,8 @@ export default {
     eyebrow: '소개',
     title: '인터블루 소개',
     paragraphs: [
-      '인터블루는 2025년 10월 파나마 치리키에서 설립된 인디 게임 스튜디오입니다. 소프트웨어 개발 브랜드로 시작했으며, 2026년부터는 게임 개발에만 전념하고 있습니다.',
-      '저희의 목표는 뚜렷한 예술적 개성과 세심하게 다듬은 경험을 갖춘 게임을 만드는 것입니다. 플레이어와 협력자 여러분이 각 프로젝트의 진행 상황을 확인할 수 있도록 개발 과정을 개발 일지에 공개하고 있습니다.',
+      '인터블루는 2025년 10월 파나마 치리키에서 설립된 인디 스튜디오입니다. 게임과 크리에이터를 위한 소프트웨어 도구를 개발합니다.',
+      '저희의 목표는 뚜렷한 예술적 개성을 갖춘 게임과 유용하고 사용하기 쉬운 도구를 만드는 것입니다. 플레이어, 크리에이터, 협력자 여러분이 각 프로젝트의 진행 상황을 확인할 수 있도록 개발 과정을 개발 일지에 공개하고 있습니다.',
     ],
     teamTitle: '팀',
     roles: {
@@ -95,7 +104,7 @@ export default {
   contact: {
     eyebrow: '문의',
     title: '문의 채널',
-    lead: '문의 사항, 협업 제안 또는 게임에 대한 의견은 이메일이나 SNS로 보내 주시기 바랍니다.',
+    lead: '문의, 협업 제안 또는 게임과 도구에 대한 의견은 이메일이나 소셜 미디어로 보내 주시기 바랍니다.',
     email: '이메일',
     social: 'SNS',
   },
@@ -117,8 +126,12 @@ export default {
       features: ['손으로 그린 픽셀 아트', '60개 언어 지원', 'Free-for-all 모드'],
       screenshots: [
         'TULIPS 타이틀 화면',
-        '풀밭과 보라색 튤립 사이 오솔길에 서 있는 캐릭터',
+        '초원에서 개구리를 쏘는 캐릭터',
+        '연보라색 들판에 몰려오는 초록색과 분홍색 개구리',
+        '레벨 완료 후 포털이 열리는 장면',
+        '캐릭터의 외형을 고르는 메뉴',
         '크림색의 옅은 색감으로 바뀐 같은 오솔길',
+        '연보라색 들판에서 캐릭터를 둘러싼 개구리 무리',
       ],
     },
     'foreign-waltz': {
@@ -133,6 +146,21 @@ export default {
         '집, 나무, 경찰서가 있는 마을 지도',
         '로터리가 있는 교차로',
       ],
+    },
+  },
+  toolsData: {
+    pixelatto: {
+      localTitle: '픽셀라토',
+      summary:
+        'TTF 또는 OTF 글꼴을 픽셀 아트 글꼴로 변환하며, 해당 문자의 합자와 악센트 부호, 글자 연결을 그대로 유지합니다.',
+      features: [
+        '설치 없이 브라우저에서 실행',
+        '글꼴이 기기 밖으로 전송되지 않음',
+        '라틴 문자, 아랍 문자, 일본어, 힌디어 등 지원',
+        'TTF 형식으로 다운로드',
+      ],
+      coverAlt: 'Pixelatto: 여섯 가지 문자로 쓴 “픽셀”을 원본 글꼴과 픽셀 아트로 보여 주는 화면',
+      demoAlt: 'Pixelatto에서 글꼴을 변환해 결과가 나오기까지의 과정',
     },
   },
 }

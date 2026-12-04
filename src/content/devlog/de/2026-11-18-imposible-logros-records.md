@@ -36,3 +36,5 @@ Jeder Modus hat seine eigene Rekordseite: Ein Spieler, Koop, Unmöglich allein, 
 ## Skins
 
 Du kannst das Aussehen deiner Figur wählen, und im Mehrspielermodus wählt jeder Spieler sein eigenes.
+
+![Menü zur Auswahl des Aussehens der Spielfigur](/devlog/tulips-skins.webp)

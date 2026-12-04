@@ -8,6 +8,7 @@ import { t, localePath, stripLocale } from '@/i18n'
 const links = [
   { to: '/', key: 'nav.home' },
   { to: '/juegos', key: 'nav.games' },
+  { to: '/software', key: 'nav.software' },
   { to: '/devlog', key: 'nav.devlog' },
   { to: '/nosotros', key: 'nav.about' },
   { to: '/contacto', key: 'nav.contact' },
@@ -160,7 +161,14 @@ function closeMenu() {
   clip: rect(0 0 0 0);
 }
 
-/* Con 5 enlaces + selector de idioma, en algunos idiomas los textos son largos:
+/* Pantallas intermedias: enlaces más juntos para que el menú quepa en una línea (japonés) */
+@media (max-width: 1100px) {
+  .nav__link {
+    padding-inline: 0.65rem;
+  }
+}
+
+/* Con 6 enlaces + selector de idioma, en algunos idiomas los textos son largos:
    el menú se pliega antes de que falte espacio. El selector de idioma se queda en la
    cabecera, junto al botón del menú (dentro del menú, su lista se salía de la pantalla). */
 @media (max-width: 980px) {

@@ -7,7 +7,7 @@ game: tulips
 
 Heute beginnt TULIPS. In diesem Beitrag geht es um die Idee, mit der wir gestartet sind.
 
-<!-- IMAGE: public/devlog/tulips-pradera.gif -->
+![Die Spielfigur schießt auf der Wiese auf Frösche](/devlog/tulips-pradera.webp)
 
 ## Die Idee
 

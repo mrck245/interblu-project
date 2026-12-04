@@ -8,15 +8,18 @@ import { t, localePath } from '@/i18n'
 
 const year = new Date().getFullYear()
 
-// En la ficha de un juego con tema propio (p. ej. TULIPS), el footer adopta ese tema
+// En la ficha de un juego con tema propio (p. ej. TULIPS), el footer adopta ese tema.
+// En la página de software, usa su mismo fondo.
 const route = useRoute()
-const theme = computed(() =>
-  route.name === 'game' ? (getGame(route.params.slug)?.theme ?? null) : null,
-)
+const themeClass = computed(() => {
+  if (route.name === 'software') return 'tone-software'
+  const theme = route.name === 'game' && getGame(route.params.slug)?.theme
+  return theme ? `theme-${theme}` : null
+})
 </script>
 
 <template>
-  <footer class="footer" :class="theme && `theme-${theme}`">
+  <footer class="footer" :class="themeClass">
     <div class="container footer__inner">
       <div class="footer__brand">
         <RouterLink :to="localePath('/')" :aria-label="t('nav.homeLink')">
@@ -121,6 +124,12 @@ const theme = computed(() =>
   color: var(--teal-soft);
 }
 
+/* Footer de la página de software: mismo fondo, separado con una línea fina */
+.footer.tone-software {
+  background: var(--software-bg);
+  border-top: 1px solid rgb(255 255 255 / 0.12);
+}
+
 /* Footer con el tema de TULIPS (solo en su ficha): negro, texto blanco, hover morado.
    El icono blanco sobre morado da 3.3:1, suficiente para iconos (mínimo 3:1). */
 .footer.theme-tulips {
@@ -153,7 +162,9 @@ const theme = computed(() =>
     gap: 0.75rem;
   }
   .footer__social {
+    flex-wrap: wrap;
     justify-content: center;
+    gap: 0;
     margin-inline: 0;
   }
   .footer__bottom {

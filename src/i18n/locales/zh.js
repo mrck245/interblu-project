@@ -3,9 +3,10 @@ export default {
   // Nombre del estudio en este idioma (título de la pestaña, copyright, logo)
   brand: '互花',
   meta: {
-    description: '互花是一家位于巴拿马奇里基的独立游戏工作室。在这里了解我们的项目和开发日志。',
+    description: '互花是一家位于巴拿马奇里基的独立工作室，开发电子游戏和面向创作者的工具。',
     home: '首页',
-    games: '项目',
+    games: '游戏',
+    software: '软件',
     devlog: '开发日志',
     about: '关于我们',
     contact: '联系我们',
@@ -14,6 +15,7 @@ export default {
   nav: {
     home: '首页',
     games: '游戏',
+    software: '软件',
     devlog: '开发日志',
     about: '关于我们',
     contact: '联系我们',
@@ -24,7 +26,7 @@ export default {
     language: '语言',
   },
   footer: {
-    tagline: '独立游戏工作室',
+    tagline: '电子游戏与创作者工具',
     location: '巴拿马奇里基',
     rights: '版权所有。',
   },
@@ -33,32 +35,39 @@ export default {
     release: '发售',
     status: '状态',
     statuses: {
+      available: '已上线',
       inDevelopment: '开发中',
       prototype: '原型阶段',
     },
   },
   home: {
-    eyebrow: '独立游戏工作室',
-    title: '我们开发具有独特个性的电子游戏。',
-    lead: '互花是一家总部位于巴拿马奇里基的独立工作室。我们在此发布项目信息及其开发记录。',
-    ctaProjects: '查看项目',
-    ctaDevlog: '查看开发日志',
+    eyebrow: '独立工作室',
+    title: '我们开发电子游戏和面向创作者的工具。',
+    lead: '互花是一家总部位于巴拿马奇里基的独立工作室。我们在此发布我们的游戏、软件及其开发记录。',
+    ctaGames: '查看游戏',
+    ctaSoftware: '查看软件',
     scrollHint: '前往下一部分',
-    featuredEyebrow: '主要项目',
+    featuredEyebrow: '主要游戏',
     viewSheet: '查看 {title} 详情',
     updatesEyebrow: '开发日志',
     updatesTitle: '最新动态',
     viewAll: '查看全部',
     catalogEyebrow: '作品目录',
-    otherTitle: '其他项目',
+    otherTitle: '其他游戏',
   },
   games: {
     eyebrow: '作品目录',
-    title: '项目',
+    title: '游戏',
     lead: '互花正在开发及处于原型阶段的游戏。',
   },
+  software: {
+    eyebrow: '软件',
+    title: '创作者工具',
+    lead: '互花为游戏、数字艺术及其他项目的创作者开发的软件。',
+    open: '打开 {title}',
+  },
   game: {
-    back: '全部项目',
+    back: '全部游戏',
     downloadDemo: '在 itch.io 免费下载试玩版',
     demoTitle: '可玩试玩版',
     demoPlay: '开始试玩',
@@ -82,8 +91,8 @@ export default {
     eyebrow: '关于我们',
     title: '关于互花',
     paragraphs: [
-      '互花是一家独立游戏工作室，于 2025 年 10 月在巴拿马奇里基成立。工作室最初是一个软件开发品牌，自 2026 年起专注于电子游戏开发。',
-      '我们的目标是打造具有鲜明艺术风格和精心设计体验的游戏。我们在开发日志中公开记录开发过程，方便玩家和合作伙伴了解每个项目的进展。',
+      '互花是一家独立工作室，于 2025 年 10 月在巴拿马奇里基成立。我们开发电子游戏和面向创作者的软件工具。',
+      '我们的目标是打造具有鲜明艺术风格的游戏，以及实用、易用的工具。我们在开发日志中公开记录开发过程，方便玩家、创作者和合作伙伴了解每个项目的进展。',
     ],
     teamTitle: '团队',
     roles: {
@@ -94,7 +103,7 @@ export default {
   contact: {
     eyebrow: '联系我们',
     title: '联系方式',
-    lead: '如有咨询、合作提议或对我们游戏的意见，欢迎通过电子邮件或社交媒体与我们联系。',
+    lead: '如有咨询、合作提议或对我们游戏和工具的意见，您可以通过电子邮件或社交媒体与我们联系。',
     email: '电子邮件',
     social: '社交媒体',
   },
@@ -116,8 +125,12 @@ export default {
       features: ['手绘像素美术', '支持 60 种语言', 'Free-for-all 模式'],
       screenshots: [
         'TULIPS 标题画面',
-        '角色站在草地与紫色郁金香之间的小路上',
+        '角色在草原上射击青蛙',
+        '淡紫色田野中一波绿色和粉色的青蛙',
+        '关卡完成，传送门开启',
+        '选择角色外观的菜单',
         '同一条小路，采用淡奶油色调的配色',
+        '淡紫色田野中一群青蛙围住角色',
       ],
     },
     'foreign-waltz': {
@@ -126,6 +139,20 @@ export default {
       description: ['Foreign Waltz 目前处于原型阶段。我们会在开发日志中发布进展。'],
       features: [],
       screenshots: ['Foreign Waltz 标志', '有房屋、树木和警察局的小镇地图', '带环岛的十字路口'],
+    },
+  },
+  toolsData: {
+    pixelatto: {
+      localTitle: '像素拉托',
+      summary: '将 TTF 或 OTF 字体转换为像素字体，并保留其文字的连字、重音符号和字母连接。',
+      features: [
+        '在浏览器中运行，无需安装',
+        '字体不会离开您的设备',
+        '支持拉丁文、阿拉伯文、日文、印地文等文字',
+        '以 TTF 格式下载',
+      ],
+      coverAlt: 'Pixelatto：用六种文字书写的“像素”，分别以原字体和像素字体显示',
+      demoAlt: '在 Pixelatto 中转换字体，从点击转换到显示结果',
     },
   },
 }

@@ -9,10 +9,25 @@
 import { t } from '@/i18n'
 import tulipsTitle from '@/assets/games/tulips/title.webp'
 import tulipsMeadow from '@/assets/games/tulips/meadow.webp'
-import tulipsPale from '@/assets/games/tulips/pale-meadow.webp'
+import playMeadow from '@/assets/games/tulips/play-meadow.webp'
+import playGarden from '@/assets/games/tulips/play-garden.webp'
+import playPortal from '@/assets/games/tulips/play-portal.webp'
+import playSkins from '@/assets/games/tulips/play-skins.webp'
+import stillMeadow from '@/assets/games/tulips/still-meadow.webp'
+import stillGarden from '@/assets/games/tulips/still-garden.webp'
+import stillPortal from '@/assets/games/tulips/still-portal.webp'
+import stillSkins from '@/assets/games/tulips/still-skins.webp'
+import shotGarden from '@/assets/games/tulips/shot-garden.webp'
+import paleField from '@/assets/games/tulips/pale-field.webp'
 import fwTitle from '@/assets/games/foreign-waltz/title.webp'
 import fwTown from '@/assets/games/foreign-waltz/town.webp'
 import fwCrossroads from '@/assets/games/foreign-waltz/crossroads.webp'
+
+// Imágenes animadas (WebP, se repiten como un GIF). `still` es la versión fija que ven
+// quienes tienen activado "reducir movimiento". Sin `width`/`height`, se asume 1920×1080.
+const field = { width: 1234, height: 1080 } // zona de juego, sin las bandas negras
+const meadowClip = { src: playMeadow, still: stillMeadow, ...field }
+const gardenClip = { src: playGarden, still: stillGarden, ...field }
 
 export const games = [
   {
@@ -24,7 +39,16 @@ export const games = [
     theme: 'tulips',
     featured: true,
     cover: tulipsMeadow,
-    screenshots: [tulipsTitle, tulipsMeadow, tulipsPale],
+    coverClip: meadowClip, // animación de la tarjeta del catálogo. Opcional.
+    screenshots: [
+      tulipsTitle,
+      meadowClip,
+      gardenClip,
+      { src: playPortal, still: stillPortal, ...field },
+      { src: playSkins, still: stillSkins, ...field },
+      { src: paleField, ...field },
+      { src: shotGarden, ...field },
+    ],
     // Demo jugable: exportación web de Godot copiada tal cual en public/demos/<slug>/. Opcional.
     demo: `${import.meta.env.BASE_URL}demos/tulips/Tulips.html`,
     // Enlaces para jugar/comprar. `labelKey` (texto del botón) y `noteKey` (aclaración
@@ -65,8 +89,10 @@ export function localizeGame(game) {
     summary: text('summary'),
     description: text('description'),
     features: text('features'),
-    screenshots: game.screenshots.map((src, i) => ({
-      src,
+    screenshots: game.screenshots.map((shot, i) => ({
+      width: 1920,
+      height: 1080,
+      ...(typeof shot === 'string' ? { src: shot } : shot),
       alt: Array.isArray(alts) ? (alts[i] ?? game.title) : game.title,
     })),
     links: game.links.map((link) => ({

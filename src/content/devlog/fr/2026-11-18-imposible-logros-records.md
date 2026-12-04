@@ -36,3 +36,5 @@ Chaque mode a sa page de records : un joueur, coopératif, impossible en solo, i
 ## Skins
 
 Tu peux choisir l'apparence de ton personnage, et en multijoueur chaque joueur choisit la sienne.
+
+![Menu pour choisir l’apparence du personnage](/devlog/tulips-skins.webp)

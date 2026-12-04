@@ -4,9 +4,10 @@ export default {
   brand: 'Interblü',
   meta: {
     description:
-      'Interblü, studio indépendant de jeux vidéo à Chiriquí, Panama. Projets et journal de développement.',
+      'Interblü, studio indépendant à Chiriquí, Panama. Jeux vidéo et outils pour les créateurs.',
     home: 'Accueil',
-    games: 'Projets',
+    games: 'Jeux',
+    software: 'Logiciels',
     devlog: 'Devlog',
     about: 'À propos',
     contact: 'Contact',
@@ -15,6 +16,7 @@ export default {
   nav: {
     home: 'Accueil',
     games: 'Jeux',
+    software: 'Logiciels',
     devlog: 'Devlog',
     about: 'À propos',
     contact: 'Contact',
@@ -25,7 +27,7 @@ export default {
     language: 'Langue',
   },
   footer: {
-    tagline: 'Studio indépendant de jeux vidéo.',
+    tagline: 'Jeux vidéo et outils pour les créateurs.',
     location: 'Chiriquí, Panama.',
     rights: 'Tous droits réservés.',
   },
@@ -34,36 +36,44 @@ export default {
     release: 'Sortie',
     status: 'État',
     statuses: {
+      available: 'Disponible',
       inDevelopment: 'En développement',
       prototype: 'Prototype',
     },
   },
   home: {
-    eyebrow: 'Studio indépendant de jeux vidéo',
-    title: 'Nous créons des jeux vidéo à l’identité propre.',
-    lead: 'Interblü est un studio indépendant basé à Chiriquí, au Panama. Vous trouverez ici des informations sur nos projets et le suivi de leur développement.',
-    ctaProjects: 'Voir les projets',
-    ctaDevlog: 'Voir le devlog',
+    eyebrow: 'Studio indépendant',
+    title: 'Nous développons des jeux vidéo et des outils pour les créateurs.',
+    lead: 'Interblü est un studio indépendant basé à Chiriquí, au Panama. Vous trouverez ici nos jeux, nos logiciels et le suivi de leur développement.',
+    ctaGames: 'Voir les jeux',
+    ctaSoftware: 'Voir les logiciels',
     scrollHint: 'Aller à la section suivante',
-    featuredEyebrow: 'Projet principal',
+    featuredEyebrow: 'Jeu principal',
     viewSheet: 'Voir la fiche de {title}',
     updatesEyebrow: 'Devlog',
     updatesTitle: 'Dernières actualités',
     viewAll: 'Tout voir',
     catalogEyebrow: 'Catalogue',
-    otherTitle: 'Autres projets',
+    otherTitle: 'Autres jeux',
   },
   games: {
     eyebrow: 'Catalogue',
-    title: 'Projets',
+    title: 'Jeux',
     lead: 'Les jeux d’Interblü, en développement et en phase de prototype.',
   },
+  software: {
+    eyebrow: 'Logiciels',
+    title: 'Outils pour les créateurs',
+    lead: 'Les logiciels d’Interblü pour celles et ceux qui créent des jeux vidéo, de l’art numérique et d’autres projets.',
+    open: 'Ouvrir {title}',
+  },
   game: {
-    back: 'Tous les projets',
+    back: 'Tous les jeux',
     downloadDemo: 'Télécharger la démo gratuite sur itch.io',
     demoTitle: 'Démo jouable',
     demoPlay: 'Jouer à la démo',
-    demoSize: 'Environ 70 Mo à télécharger : elle ne se charge que lorsque vous appuyez sur le bouton.',
+    demoSize:
+      'Environ 70 Mo à télécharger : elle ne se charge que lorsque vous appuyez sur le bouton.',
     demoFullscreen: 'Plein écran',
     demoFrame: 'Démo de {title}',
     unavailableBefore: 'Ce jeu n’est pas encore disponible. Les nouveautés seront publiées dans le',
@@ -83,8 +93,8 @@ export default {
     eyebrow: 'À propos',
     title: 'À propos d’Interblü',
     paragraphs: [
-      'Interblü est un studio indépendant de jeux vidéo fondé en octobre 2025 à Chiriquí, au Panama. Il a commencé comme une marque de développement logiciel et, depuis 2026, se consacre exclusivement aux jeux vidéo.',
-      'Notre objectif est de créer des jeux à l’identité artistique affirmée et à l’expérience soignée. Nous documentons ouvertement le développement dans le devlog afin que joueurs et collaborateurs puissent suivre l’avancement de chaque projet.',
+      'Interblü est un studio indépendant fondé en octobre 2025 à Chiriquí, au Panama. Nous développons des jeux vidéo et des outils logiciels pour les créateurs.',
+      'Notre objectif est de créer des jeux à l’identité artistique affirmée et des outils utiles et simples à utiliser. Nous documentons ouvertement le développement dans le devlog afin que joueurs, créateurs et collaborateurs puissent suivre l’avancement de chaque projet.',
     ],
     teamTitle: 'Équipe',
     roles: {
@@ -95,7 +105,7 @@ export default {
   contact: {
     eyebrow: 'Contact',
     title: 'Nous contacter',
-    lead: 'Pour toute question, proposition de collaboration ou tout commentaire sur nos jeux, vous pouvez nous écrire par e-mail ou via nos réseaux sociaux.',
+    lead: 'Pour toute question, proposition de collaboration ou remarque sur nos jeux et nos outils, vous pouvez nous écrire par e-mail ou via nos réseaux.',
     email: 'E-mail',
     social: 'Réseaux sociaux',
   },
@@ -118,8 +128,12 @@ export default {
       features: ['Pixel art fait main', '60 langues', 'Mode Free-for-all'],
       screenshots: [
         'Écran titre de TULIPS',
-        'Personnage sur un chemin entre l’herbe et des tulipes violettes',
+        'Le personnage tire sur des grenouilles dans la prairie',
+        'Vague de grenouilles vertes et roses dans un champ lilas',
+        'Niveau terminé : le portail s’ouvre',
+        'Menu pour choisir l’apparence du personnage',
         'Le même chemin avec une palette pâle aux tons crème',
+        'Un groupe de grenouilles entoure le personnage dans le champ lilas',
       ],
     },
     'foreign-waltz': {
@@ -134,6 +148,22 @@ export default {
         'Carte d’une ville avec des maisons, des arbres et un commissariat',
         'Un carrefour avec un rond-point',
       ],
+    },
+  },
+  toolsData: {
+    pixelatto: {
+      localTitle: '',
+      summary:
+        'Transforme une police TTF ou OTF en police pixel art en conservant les ligatures, les accents et les liaisons entre lettres de son écriture.',
+      features: [
+        'Fonctionne dans le navigateur, sans installation',
+        'Votre police ne quitte pas votre appareil',
+        'Écritures latine, arabe, japonaise, hindi et autres',
+        'Téléchargement au format TTF',
+      ],
+      coverAlt:
+        'Pixelatto : le mot « pixel » en six écritures, dans sa police d’origine et en pixel art',
+      demoAlt: 'Conversion d’une police dans Pixelatto, du bouton « Convertir » au résultat',
     },
   },
 }

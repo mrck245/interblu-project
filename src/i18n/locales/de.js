@@ -4,9 +4,10 @@ export default {
   brand: 'Interblü',
   meta: {
     description:
-      'Interblü, ein unabhängiges Videospielstudio in Chiriquí, Panama. Projekte und Entwicklungstagebuch.',
+      'Interblü, ein unabhängiges Studio in Chiriquí, Panama. Videospiele und Werkzeuge für Kreative.',
     home: 'Start',
-    games: 'Projekte',
+    games: 'Spiele',
+    software: 'Software',
     devlog: 'Devlog',
     about: 'Über uns',
     contact: 'Kontakt',
@@ -15,6 +16,7 @@ export default {
   nav: {
     home: 'Start',
     games: 'Spiele',
+    software: 'Software',
     devlog: 'Devlog',
     about: 'Über uns',
     contact: 'Kontakt',
@@ -25,7 +27,7 @@ export default {
     language: 'Sprache',
   },
   footer: {
-    tagline: 'Unabhängiges Videospielstudio.',
+    tagline: 'Videospiele und Werkzeuge für Kreative.',
     location: 'Chiriquí, Panama.',
     rights: 'Alle Rechte vorbehalten.',
   },
@@ -34,36 +36,44 @@ export default {
     release: 'Veröffentlichung',
     status: 'Status',
     statuses: {
+      available: 'Verfügbar',
       inDevelopment: 'In Entwicklung',
       prototype: 'Prototyp',
     },
   },
   home: {
-    eyebrow: 'Unabhängiges Videospielstudio',
-    title: 'Wir entwickeln Videospiele mit eigener Identität.',
-    lead: 'Interblü ist ein unabhängiges Studio mit Sitz in Chiriquí, Panama. Hier finden Sie Informationen zu unseren Projekten und zu ihrer Entwicklung.',
-    ctaProjects: 'Projekte ansehen',
-    ctaDevlog: 'Devlog ansehen',
+    eyebrow: 'Unabhängiges Studio',
+    title: 'Wir entwickeln Videospiele und Werkzeuge für Kreative.',
+    lead: 'Interblü ist ein unabhängiges Studio mit Sitz in Chiriquí, Panama. Hier finden Sie unsere Spiele, unsere Software und Einblicke in ihre Entwicklung.',
+    ctaGames: 'Spiele ansehen',
+    ctaSoftware: 'Software ansehen',
     scrollHint: 'Zum nächsten Abschnitt',
-    featuredEyebrow: 'Hauptprojekt',
+    featuredEyebrow: 'Hauptspiel',
     viewSheet: 'Details zu {title}',
     updatesEyebrow: 'Devlog',
     updatesTitle: 'Neueste Updates',
     viewAll: 'Alle ansehen',
     catalogEyebrow: 'Katalog',
-    otherTitle: 'Weitere Projekte',
+    otherTitle: 'Weitere Spiele',
   },
   games: {
     eyebrow: 'Katalog',
-    title: 'Projekte',
+    title: 'Spiele',
     lead: 'Spiele von Interblü, in Entwicklung und im Prototypstadium.',
   },
+  software: {
+    eyebrow: 'Software',
+    title: 'Werkzeuge für Kreative',
+    lead: 'Software von Interblü für alle, die Videospiele, digitale Kunst und andere Projekte erschaffen.',
+    open: '{title} öffnen',
+  },
   game: {
-    back: 'Alle Projekte',
+    back: 'Alle Spiele',
     downloadDemo: 'Kostenlose Demo auf itch.io herunterladen',
     demoTitle: 'Spielbare Demo',
     demoPlay: 'Demo spielen',
-    demoSize: 'Etwa 70 MB Download: Die Demo wird erst geladen, wenn Sie auf die Schaltfläche klicken.',
+    demoSize:
+      'Etwa 70 MB Download: Die Demo wird erst geladen, wenn Sie auf die Schaltfläche klicken.',
     demoFullscreen: 'Vollbild',
     demoFrame: 'Demo von {title}',
     unavailableBefore: 'Dieses Spiel ist noch nicht verfügbar. Neuigkeiten werden im',
@@ -83,8 +93,8 @@ export default {
     eyebrow: 'Über uns',
     title: 'Über Interblü',
     paragraphs: [
-      'Interblü ist ein unabhängiges Videospielstudio, das im Oktober 2025 in Chiriquí, Panama, gegründet wurde. Es begann als Marke für Softwareentwicklung und widmet sich seit 2026 ausschließlich Videospielen.',
-      'Unser Ziel ist es, Spiele mit einer klaren künstlerischen Identität und einem sorgfältig gestalteten Spielerlebnis zu schaffen. Wir dokumentieren die Entwicklung offen im Devlog, damit Spielerinnen, Spieler und Partner den Fortschritt jedes Projekts verfolgen können.',
+      'Interblü ist ein unabhängiges Studio, das im Oktober 2025 in Chiriquí, Panama, gegründet wurde. Wir entwickeln Videospiele und Softwarewerkzeuge für Kreative.',
+      'Unser Ziel ist es, Spiele mit einer klaren künstlerischen Identität sowie nützliche und einfach zu bedienende Werkzeuge zu schaffen. Wir dokumentieren die Entwicklung offen im Devlog, damit Spielende, Kreative und Partner den Fortschritt jedes Projekts verfolgen können.',
     ],
     teamTitle: 'Team',
     roles: {
@@ -95,7 +105,7 @@ export default {
   contact: {
     eyebrow: 'Kontakt',
     title: 'Kontaktmöglichkeiten',
-    lead: 'Für Anfragen, Kooperationsvorschläge oder Rückmeldungen zu unseren Spielen erreichen Sie uns per E-Mail oder über unsere sozialen Netzwerke.',
+    lead: 'Bei Fragen, Kooperationsvorschlägen oder Rückmeldungen zu unseren Spielen und Werkzeugen erreichen Sie uns per E-Mail oder über unsere sozialen Netzwerke.',
     email: 'E-Mail',
     social: 'Soziale Netzwerke',
   },
@@ -118,8 +128,12 @@ export default {
       features: ['Handgemachte Pixel-Art', '60 Sprachen', 'Free-for-all-Modus'],
       screenshots: [
         'Titelbildschirm von TULIPS',
-        'Figur auf einem Weg zwischen Gras und lila Tulpen',
+        'Die Spielfigur schießt auf der Wiese auf Frösche',
+        'Eine Welle grüner und rosafarbener Frösche auf einem fliederfarbenen Feld',
+        'Level abgeschlossen: Das Portal öffnet sich',
+        'Menü zur Auswahl des Aussehens der Spielfigur',
         'Derselbe Weg mit einer blassen Palette in Cremetönen',
+        'Eine Gruppe Frösche umringt die Spielfigur auf dem fliederfarbenen Feld',
       ],
     },
     'foreign-waltz': {
@@ -134,6 +148,23 @@ export default {
         'Karte einer Stadt mit Häusern, Bäumen und einer Polizeistation',
         'Eine Kreuzung mit einem Kreisverkehr',
       ],
+    },
+  },
+  toolsData: {
+    pixelatto: {
+      localTitle: '',
+      summary:
+        'Wandelt eine TTF- oder OTF-Schriftart in eine Pixel-Art-Schriftart um und erhält dabei Ligaturen, Akzente und Buchstabenverbindungen.',
+      features: [
+        'Läuft im Browser, ohne Installation',
+        'Ihre Schriftart verlässt Ihr Gerät nicht',
+        'Lateinische, arabische, japanische, Hindi- und weitere Schriften',
+        'Download als TTF',
+      ],
+      coverAlt:
+        'Pixelatto: das Wort „Pixel“ in sechs Schriften, in der Originalschriftart und als Pixel-Art',
+      demoAlt:
+        'Umwandlung einer Schriftart in Pixelatto, vom Klick auf „Konvertieren“ bis zum Ergebnis',
     },
   },
 }

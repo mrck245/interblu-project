@@ -7,7 +7,7 @@ game: tulips
 
 今天，TULIPS 正式开始开发。这篇文章介绍我们最初的想法。
 
-<!-- IMAGE: public/devlog/tulips-pradera.gif -->
+![角色在草原上射击青蛙](/devlog/tulips-pradera.webp)
 
 ## 想法
 

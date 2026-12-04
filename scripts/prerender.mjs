@@ -37,9 +37,11 @@ const DEFAULT = 'es'
 // Redes del estudio (las mismas de src/data/socials.js), para los datos estructurados
 const SOCIALS = [
   'https://youtube.com/@InterblüGames',
-  'https://instagram.com/interblustd',
+  'https://www.instagram.com/interblu.games/',
   'https://x.com/interblu_games',
-  'https://www.facebook.com/profile.php?id=61571496374271',
+  'https://www.facebook.com/profile.php?id=61596273281898',
+  'https://www.tiktok.com/@interblugames',
+  'https://ko-fi.com/interblugames',
   'https://interblu.itch.io',
 ]
 
@@ -103,6 +105,7 @@ const url = (code, p) => `${SITE}${prefix(code)}${p}`
 const pages = [
   { p: '/', info: (c) => ({ title: t(c, 'brand'), description: t(c, 'meta.description'), type: 'home' }) },
   { p: '/juegos/', info: (c) => ({ title: `${t(c, 'meta.games')} · ${t(c, 'brand')}`, description: t(c, 'meta.description') }) },
+  { p: '/software/', info: (c) => ({ title: `${t(c, 'meta.software')} · ${t(c, 'brand')}`, description: t(c, 'software.lead'), image: asset('cover') }) },
   { p: '/devlog/', info: (c) => ({ title: `${t(c, 'meta.devlog')} · ${t(c, 'brand')}`, description: t(c, 'meta.description') }) },
   { p: '/nosotros/', info: (c) => ({ title: `${t(c, 'meta.about')} · ${t(c, 'brand')}`, description: t(c, 'meta.description') }) },
   { p: '/contacto/', info: (c) => ({ title: `${t(c, 'meta.contact')} · ${t(c, 'brand')}`, description: t(c, 'meta.description') }) },

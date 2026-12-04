@@ -17,6 +17,12 @@ const pages = [
   },
   { path: 'juegos/:slug', name: 'game', component: () => import('@/views/GameView.vue') },
   {
+    path: 'software',
+    name: 'software',
+    component: () => import('@/views/SoftwareView.vue'),
+    meta: { titleKey: 'meta.software' },
+  },
+  {
     path: 'devlog',
     name: 'devlog',
     component: () => import('@/views/DevlogView.vue'),

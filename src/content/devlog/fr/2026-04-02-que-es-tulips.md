@@ -7,7 +7,7 @@ game: tulips
 
 Aujourd'hui, TULIPS commence. Cet article présente l'idée de départ.
 
-<!-- IMAGE: public/devlog/tulips-pradera.gif -->
+![Le personnage tire sur des grenouilles dans la prairie](/devlog/tulips-pradera.webp)
 
 ## L'idée
 

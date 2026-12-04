@@ -7,7 +7,7 @@ game: tulips
 
 今日、TULIPSの開発が始まりました。この記事では、出発点となったアイデアを紹介します。
 
-<!-- IMAGE: public/devlog/tulips-pradera.gif -->
+![草原でカエルを撃つキャラクター](/devlog/tulips-pradera.webp)
 
 ## アイデア
 

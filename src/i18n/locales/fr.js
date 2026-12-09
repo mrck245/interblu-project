@@ -73,7 +73,9 @@ export default {
     demoTitle: 'Démo jouable',
     demoPlay: 'Jouer à la démo',
     demoSize:
-      'Environ 70 Mo à télécharger : elle ne se charge que lorsque vous appuyez sur le bouton.',
+      'Environ 50 Mo à télécharger : elle ne se charge que lorsque vous appuyez sur le bouton.',
+    demoPerf:
+      'La version web peut rencontrer des problèmes de performance. Pour une expérience fluide, téléchargez la démo.',
     demoFullscreen: 'Plein écran',
     demoFrame: 'Démo de {title}',
     unavailableBefore: 'Ce jeu n’est pas encore disponible. Les nouveautés seront publiées dans le',

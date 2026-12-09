@@ -50,7 +50,7 @@ export const games = [
       { src: shotGarden, ...field },
     ],
     // Demo jugable: exportación web de Godot copiada tal cual en public/demos/<slug>/. Opcional.
-    demo: `${import.meta.env.BASE_URL}demos/tulips/Tulips.html`,
+    demo: `${import.meta.env.BASE_URL}demos/tulips/index.html`,
     // Enlaces para jugar/comprar. `labelKey` (texto del botón) y `noteKey` (aclaración
     // opcional debajo) son claves de i18n.
     links: [

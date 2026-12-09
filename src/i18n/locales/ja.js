@@ -72,7 +72,9 @@ export default {
     downloadDemo: 'itch.ioで無料デモをダウンロード',
     demoTitle: 'プレイアブルデモ',
     demoPlay: 'デモをプレイ',
-    demoSize: '約70MBのダウンロードです。ボタンを押したときにだけ読み込まれます。',
+    demoSize: '約50MBのダウンロードです。ボタンを押したときにだけ読み込まれます。',
+    demoPerf:
+      'Web版では動作が重くなる場合があります。快適に遊ぶには体験版をダウンロードしてください。',
     demoFullscreen: '全画面表示',
     demoFrame: '{title} デモ',
     unavailableBefore: 'このゲームはまだ公開されていません。最新情報は',

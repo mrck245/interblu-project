@@ -72,7 +72,9 @@ export default {
     downloadDemo: 'Baixar a demo grátis no itch.io',
     demoTitle: 'Demo jogável',
     demoPlay: 'Jogar a demo',
-    demoSize: 'Download de cerca de 70 MB: só carrega quando você clica no botão.',
+    demoSize: 'Download de cerca de 50 MB: só carrega quando você clica no botão.',
+    demoPerf:
+      'A versão web pode ter problemas de desempenho. Para jogar com fluidez, baixe a demo.',
     demoFullscreen: 'Tela cheia',
     demoFrame: 'Demo de {title}',
     unavailableBefore: 'Este jogo ainda não está disponível. As novidades serão publicadas no',

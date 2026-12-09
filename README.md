@@ -93,7 +93,7 @@ La web se publica sola en **GitHub Pages** con cada push a `main`
   Así cada ruta responde 200 y Google la puede indexar. Las URL llevan barra final (`/devlog/`).
   Para otro dominio: `SITE_URL=https://... npm run build`.
 - Se eligió GitHub Pages porque admite archivos de hasta 100 MB: la demo web de TULIPS
-  (`public/demos/tulips/Tulips.wasm`, ~39 MB) supera el límite de 25 MiB de Cloudflare.
+  (`public/demos/tulips/index.wasm`, ~29 MB) supera el límite de 25 MiB de Cloudflare.
 
 En otro alojamiento basta con subir `dist/` y responder `index.html` a cualquier ruta
 (`public/_redirects` lo hace en Netlify).

@@ -1,6 +1,6 @@
 <script setup>
 // Demo jugable (exportación web de Godot en public/demos/<juego>/) dentro de un iframe.
-// Pesa unos 70 MB, así que NO se carga al abrir la ficha: primero se ve una portada con
+// Pesa unos 50 MB, así que NO se carga al abrir la ficha: primero se ve una portada con
 // un botón, y el iframe se crea solo cuando la persona decide jugar.
 import { nextTick, ref } from 'vue'
 import { t } from '@/i18n'
@@ -53,8 +53,11 @@ function fullscreen() {
     </div>
 
     <div class="demo__bar">
-      <p v-if="!started" class="demo__note">{{ t('game.demoSize') }}</p>
-      <button v-else type="button" class="btn btn--ghost demo__full" @click="fullscreen">
+      <div class="demo__notes">
+        <p v-if="!started" class="demo__note">{{ t('game.demoSize') }}</p>
+        <p class="demo__note">{{ t('game.demoPerf') }}</p>
+      </div>
+      <button v-if="started" type="button" class="btn btn--ghost demo__full" @click="fullscreen">
         <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
           <path
             d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"
@@ -117,9 +120,16 @@ function fullscreen() {
 
 .demo__bar {
   display: flex;
+  align-items: flex-start;
+  gap: 1rem;
   margin-top: 0.75rem;
 }
+.demo__notes {
+  display: grid;
+  gap: 0.25rem;
+}
 .demo__full {
+  flex: none;
   margin-inline-start: auto;
 }
 .demo__note {

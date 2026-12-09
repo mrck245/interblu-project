@@ -30,21 +30,8 @@
   --border-strong: rgb(255 255 255 / 0.6);
   --focus: var(--white);
 
-  /* ============================================================
-     TONOS DE LAS SECCIONES DEL INICIO
-     Todos los colores de fondo por sección están aquí, para revisarlos uno a uno.
-     Si cambias uno, comprueba el contraste del texto (mínimo 4.5:1).
-     ============================================================ */
-  --tone-hero: var(--teal); /* "Desarrollamos videojuegos" (igual que el fondo general) */
-  --tone-updates: #78b9ce; /* Últimas actualizaciones: turquesa + 45 % blanco · texto AZUL MARINO 6.19:1 */
-  --tone-featured: var(
-    --tone-updates
-  ); /* TULIPS: mismo tono que Últimas actualizaciones · texto azul marino */
-  --tone-updates-card: #aed5e2; /*   tarjetas de esa sección · texto azul marino 80 % 5.35:1 */
-  --tone-updates-card-hover: #bddce7;
-  --tone-projects: #07688a; /* Otros proyectos: turquesa + 30 % azul marino · texto blanco 6.26:1 */
-  --tone-projects-card: #055877; /*   tarjetas de esa sección · texto blanco 85 % 6.18:1 */
-  --tone-projects-card-hover: #045574;
+  /* Todas las secciones usan el mismo fondo (--bg) y las mismas tarjetas (--surface).
+     Cada proyecto se distingue solo por su etiqueta de color (ver .post-<slug>). */
 
   /* ============================================================
      TEMAS DE JUEGOS: cada juego puede tener la estética de su propio arte.
@@ -63,10 +50,8 @@
   --software-bg: #110d22;
   --software-badge: #3b3170; /* etiquetas (el azul marino no se distingue de este fondo) */
 
-  /* Tarjetas del devlog: versión clara de los colores de cada proyecto */
-  --post-tulips: #e2dafc; /* lila del logo, aclarado · texto negro */
-  --post-tulips-badge: var(--tulips-black); /* con el nombre en lila */
-  --post-pixelatto: #cff4df; /* verde de Pixelatto, aclarado · texto en su azul morado */
+  /* Etiquetas de proyecto en las tarjetas del devlog: los colores de cada proyecto */
+  --post-tulips-badge: var(--tulips-black); /* con el nombre en lila 6.3:1 */
   --post-pixelatto-badge: var(--software-bg); /* con el nombre en verde */
   --pixelatto-green: #3ddc84;
 
@@ -96,6 +81,9 @@
      incluye), el navegador usa automáticamente la fuente del sistema de la lista. */
   --font-body:
     'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;
+
+  /* Espiral de los adornos del logo (trazo), usada como máscara en .eyebrow */
+  --swirl: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 12.5c.9 0 1.4-.7 1.2-1.5-.3-1.1-1.7-1.5-2.7-.9-1.4.8-1.5 2.8-.4 3.9 1.5 1.5 4.1 1.2 5.2-.6 1.4-2.2.5-5.2-1.9-6.3-2.9-1.4-6.4.1-7.4 3.1-1.1 3.4.9 7.1 4.3 8 2.6.7 5.3-.2 7-2.2'/%3E%3C/svg%3E");
 
   --radius: 14px;
   --container: 1120px;
@@ -280,67 +268,25 @@ a {
   padding-block: clamp(40px, 8vw, 96px);
 }
 
-/* Clases de tono por sección. Los colores vienen de los tokens --tone-* de arriba.
-   Cada clase redefine los tokens semánticos para su fondo, así que tarjetas,
-   enlaces y textos dentro de la sección se ajustan solos. */
-.tone-projects {
-  background: var(--tone-projects);
-  --surface: var(--tone-projects-card);
-  --surface-hover: var(--tone-projects-card-hover);
-}
 .tone-software {
   background: var(--software-bg);
 }
 .tone-software .badge {
   background: var(--software-badge);
 }
-/* Tono claro: el texto pasa a azul marino (el blanco no cumple contraste aquí) */
-.tone-featured,
-.tone-updates {
-  color: var(--navy);
-  --text: var(--navy);
-  --heading: var(--navy);
-  --text-muted: rgb(0 50 74 / 0.8);
-  --surface: var(--tone-updates-card);
-  --surface-hover: var(--tone-updates-card-hover);
-  --border: rgb(0 50 74 / 0.2);
-  --border-strong: rgb(0 50 74 / 0.5);
-  --focus: var(--navy);
+/* Sobre fondos oscuros el azul marino no se ve: la espiral toma el color del texto */
+.tone-software,
+.theme-tulips {
+  --ornament: currentColor;
 }
-.tone-featured {
-  background: var(--tone-featured);
-}
-.tone-updates {
-  background: var(--tone-updates);
-}
-/* Si dos secciones contiguas comparten tono, una línea fina las separa */
-.tone-featured + .tone-updates {
+
+/* Secciones seguidas: separadas por espacio y una línea fina, nunca por otro color */
+.section + .section {
   border-top: 1px solid var(--border);
 }
 
-/* ---------- Entradas del devlog por proyecto: clase .post-<slug> ---------- */
-.post-tulips {
-  background: var(--post-tulips);
-  color: var(--tulips-black);
-  --surface: var(--post-tulips);
-  --text: var(--tulips-black);
-  --heading: var(--tulips-black);
-  --text-muted: rgb(0 0 0 / 0.75);
-  --border: rgb(0 0 0 / 0.2);
-  --border-strong: var(--tulips-black);
-  --focus: var(--tulips-black);
-}
-.post-pixelatto {
-  background: var(--post-pixelatto);
-  color: var(--software-bg);
-  --surface: var(--post-pixelatto);
-  --text: var(--software-bg);
-  --heading: var(--software-bg);
-  --text-muted: rgb(17 13 34 / 0.8);
-  --border: rgb(17 13 34 / 0.2);
-  --border-strong: var(--software-badge);
-  --focus: var(--software-bg);
-}
+/* ---------- Etiqueta de proyecto en las tarjetas del devlog: clase .post-<slug> ----------
+   La tarjeta mantiene la superficie común; solo la etiqueta lleva los colores del proyecto. */
 .post-tulips .badge {
   background: var(--post-tulips-badge);
   color: var(--tulips-purple);
@@ -459,12 +405,26 @@ a {
 }
 
 .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
   font-size: var(--fs-label);
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--text);
-  margin: 0 0 0.5rem;
+  margin: 0 0 0.75rem;
+}
+/* Espiral del logo como detalle de marca delante de cada etiqueta (decorativa) */
+.eyebrow::before {
+  content: '';
+  flex: none;
+  width: 1.9em;
+  height: 1.9em;
+  margin-block: -0.3em; /* que no aumente la altura de la línea */
+  background: var(--ornament, var(--navy));
+  -webkit-mask: var(--swirl) center / contain no-repeat;
+  mask: var(--swirl) center / contain no-repeat;
 }
 
 .lead {

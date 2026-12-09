@@ -9,8 +9,6 @@ import { posts } from '@/lib/devlog'
 import { t, localePath } from '@/i18n'
 import heroGame from '@/assets/games/tulips/play-hero.webp'
 import heroGameStill from '@/assets/games/tulips/still-meadow.webp'
-import heroTool from '@/assets/tools/pixelatto/aa-anim.webp'
-import heroToolStill from '@/assets/tools/pixelatto/aa.webp'
 
 const featured = computed(() => localizeGame(featuredGame))
 const featuredShot = computed(() => featured.value.screenshots[0])
@@ -66,21 +64,17 @@ function scrollToNext() {
         </div>
       </div>
 
-      <!-- Muestra de lo que hace el estudio: un juego y una herramienta -->
-      <div class="hero__art">
-        <RouterLink :to="localePath('/juegos/tulips')" class="hero__game" aria-label="TULIPS">
-          <picture>
-            <source :srcset="heroGameStill" media="(prefers-reduced-motion: reduce)" />
-            <img :src="heroGame" alt="" width="1234" height="1080" />
-          </picture>
-        </RouterLink>
-        <RouterLink :to="localePath('/software')" class="hero__tool" aria-label="Pixelatto">
-          <picture>
-            <source :srcset="heroToolStill" media="(prefers-reduced-motion: reduce)" />
-            <img :src="heroTool" alt="" width="1120" height="600" />
-          </picture>
-        </RouterLink>
-      </div>
+      <!-- El juego principal, grande y solo: el estudio se presenta con su trabajo -->
+      <RouterLink :to="localePath(`/juegos/${featured.slug}`)" class="hero__art">
+        <picture>
+          <source :srcset="heroGameStill" media="(prefers-reduced-motion: reduce)" />
+          <img :src="heroGame" :alt="featured.title" width="1234" height="1080" />
+        </picture>
+        <span class="hero__caption">
+          <span class="hero__caption-title">{{ featured.title }}</span>
+          <span class="badge">{{ featured.status }}</span>
+        </span>
+      </RouterLink>
     </div>
 
     <button
@@ -105,7 +99,7 @@ function scrollToNext() {
   <!-- Tono normal del inicio; al quedar en el centro de la pantalla adopta el tema del juego -->
   <section
     ref="featuredSection"
-    class="section panel tone-featured spotlight"
+    class="section spotlight"
     :class="spotlit && featured.theme && `theme-${featured.theme}`"
   >
     <div class="container featured">
@@ -137,7 +131,7 @@ function scrollToNext() {
     </div>
   </section>
 
-  <section class="section panel tone-projects dimmable" :class="{ 'is-dimmed': spotlit }">
+  <section class="section dimmable" :class="{ 'is-dimmed': spotlit }">
     <div class="container">
       <ToolFeature :tool="featuredTool">
         <template #eyebrow>
@@ -154,7 +148,7 @@ function scrollToNext() {
 
   <section
     v-if="latestPosts.length"
-    class="section panel tone-updates dimmable"
+    class="section dimmable"
     :class="{ 'is-dimmed': spotlit }"
   >
     <div class="container">
@@ -175,23 +169,27 @@ function scrollToNext() {
 
   <section
     v-if="otherGames.length"
-    class="section panel tone-projects dimmable"
+    class="section dimmable"
     :class="{ 'is-dimmed': spotlit }"
   >
     <div class="container">
       <p class="eyebrow">{{ t('home.catalogEyebrow') }}</p>
       <h2>{{ t('home.otherTitle') }}</h2>
       <div class="grid">
-        <GameCard v-for="game in otherGames" :key="game.slug" :game="game" />
+        <GameCard
+          v-for="game in otherGames"
+          :key="game.slug"
+          :game="game"
+          :wide="otherGames.length === 1"
+        />
       </div>
     </div>
   </section>
 </template>
 
 <style scoped>
-/* Cada sección del inicio ocupa al menos una pantalla completa (sin contar la cabecera),
-   con el contenido centrado en vertical: al abrir la página solo se ve la portada y
-   cada sección aparece entera al desplazarse. Si el contenido es más alto, la sección crece. */
+/* La portada ocupa la primera pantalla (sin contar la cabecera), con el contenido
+   centrado en vertical. El resto de secciones tienen la altura de su contenido. */
 .panel {
   min-height: calc(100vh - var(--header-h));
   min-height: calc(100dvh - var(--header-h));
@@ -247,38 +245,43 @@ function scrollToNext() {
 }
 .hero__inner {
   display: grid;
-  grid-template-columns: 1.25fr 1fr;
-  gap: clamp(32px, 5vw, 72px);
+  grid-template-columns: 1.1fr 1fr;
+  gap: clamp(32px, 6vw, 88px);
   align-items: center;
 }
-/* Dos piezas superpuestas: el juego detrás y la herramienta delante */
+/* La imagen del juego, enmarcada como una pantalla, con su nombre y estado al pie */
 .hero__art {
-  position: relative;
-  padding-block-end: 3.5rem;
-  padding-inline-start: 2.5rem;
-}
-.hero__art a {
   display: block;
   overflow: hidden;
+  border: 1px solid var(--border);
   border-radius: var(--radius);
-  box-shadow: 0 16px 32px rgb(0 20 30 / 0.3);
-  transition: transform var(--dur) var(--ease-out);
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+  transition:
+    transform var(--dur) var(--ease-out),
+    border-color var(--dur) var(--ease-out);
 }
-.hero__art a:hover {
+.hero__art:hover {
   transform: translateY(-4px);
+  border-color: var(--border-strong);
 }
 .hero__art img {
   width: 100%;
-}
-.hero__game img {
-  aspect-ratio: 1.1;
+  aspect-ratio: 4 / 3;
   object-fit: cover;
+  background: var(--media-bg);
 }
-.hero__tool {
-  position: absolute;
-  inset-block-end: 0;
-  inset-inline-start: 0;
-  width: 58%;
+.hero__caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 1.1rem;
+}
+.hero__caption-title {
+  font-family: var(--font-display);
+  font-size: var(--fs-h3);
 }
 .hero__actions {
   display: flex;
@@ -353,7 +356,7 @@ function scrollToNext() {
     grid-template-columns: 1fr;
   }
   .hero__art {
-    max-width: 420px;
+    max-width: 480px;
   }
   /* La portada ya sigue más abajo de la pantalla: el indicador sobra */
   .scroll-hint {

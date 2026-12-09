@@ -13,7 +13,7 @@ Los tokens viven en `src/assets/main.css`; este documento explica cómo usarlos.
 
 - **Tipo:** web de estudio independiente de videojuegos y herramientas para creadores: catálogo de juegos + software + devlog.
 - **Stack:** Vue 3 + Vite + vue-router, sitio estático; contenido en Markdown (`src/content/devlog`) y `src/data/games.js`.
-- **Patrón:** Content First. Hero (texto + muestra de un juego y una herramienta) → juego destacado → software → últimas actualizaciones → otros juegos (cada una con su tono, ver Superficies).
+- **Patrón:** Content First. Hero (texto + el juego principal, grande y solo) → juego destacado → software → últimas actualizaciones → otros juegos (todas sobre el mismo fondo, ver Superficies).
 
 ## Color
 
@@ -56,34 +56,29 @@ que se veían inconsistentes. Luego se probó un fondo claro (`paper`), que no g
 - Las secciones se separan con espacio y una línea fina (`border-top: 1px solid var(--border)`), nunca con un bloque de otro color.
 - Tarjetas: `--surface` con borde `--border`.
 - Único bloque distinto: el footer en `--navy`.
-- Sin degradados ni sombras grandes. Sin modo oscuro aparte: el sitio ya es oscuro.
+- Sin degradados ni sombras grandes (el hover de las tarjetas ilumina el borde y las sube unos píxeles). Sin modo oscuro aparte: el sitio ya es oscuro.
+- **Adorno de marca:** la espiral de los adornos del logo va delante de cada etiqueta `.eyebrow`, en `--navy`
+  (decorativa, exenta de contraste). En fondos oscuros toma el color del texto (`--ornament`).
 
-### Excepción: tonos por sección en el inicio
+### Unificación (2026-12-08, rama `rediseno-visual`)
 
-Decisión del usuario (2026-11-12): en el inicio, cada sección tiene su propio tono de la familia turquesa.
-Los valores están en `src/assets/main.css` (tokens `--tone-*`), y las clases `.tone-*` redefinen los tokens semánticos.
+Decisión del usuario: se retiran los tonos por sección del inicio (`--tone-*`), la franja celeste del devlog
+y las tarjetas pastel por proyecto (`--post-tulips`, `--post-pixelatto`). Se veían como piezas de sitios distintos.
 
-| Sección | Token | Color | Texto |
-|---|---|---|---|
-| Portada | `--tone-hero` | `#0a7fa6` (fondo general) | blanco 4.57:1 |
-| TULIPS (juego principal) | `--tone-featured` | = `--tone-updates` (`#78b9ce`) | **azul marino** 6.19:1 |
-| Últimas actualizaciones | `--tone-updates` | `#78b9ce` (+45 % blanco) | **azul marino** 6.19:1 (el blanco no cumple) |
-| Software y Otros juegos | `--tone-projects` | `#07688a` (+30 % azul marino) | blanco 6.26:1 |
-
-Decisión del usuario (2026-11-19): la lista del devlog usa el mismo tono claro que "Últimas actualizaciones"
-(clase `.tone-updates` en toda la página): fondo `#78b9ce`, texto azul marino y tarjetas `--tone-updates-card`.
-
-Decisión del usuario (2026-12-04): la página de software usa el fondo de Pixelatto, `--software-bg` (`#110d22`), con la clase `.tone-software`, también en el footer.
-
-Decisión del usuario (2026-12-04): las tarjetas del devlog llevan los colores de su proyecto en versión clara, más una etiqueta con el nombre:
-TULIPS en lila y negro, Pixelatto en verde y azul morado (tokens `--post-*`, clases `.post-<slug>`). En la ficha de un juego no se aplica.
-La página de cada entrada usa la paleta oscura de su panel: la ficha del juego (`theme-tulips`) o la página de software (`tone-software`), también en el footer.
-
-El resto de páginas siguen con un único fondo turquesa.
+- Todas las secciones del inicio y la lista del devlog usan `--bg` con tarjetas `--surface`, separadas por espacio
+  y una línea fina (`.section + .section`).
+- Cada proyecto se distingue **solo por su etiqueta** en las tarjetas del devlog (clases `.post-<slug>`):
+  TULIPS en negro con texto lila, Pixelatto en `--software-bg` con texto verde.
+- Se mantienen los temas propios en sus páginas: la ficha de cada juego (`theme-<juego>`), la página de software
+  y las entradas de cada proyecto (`tone-software`), y el efecto "foco" de TULIPS en el inicio.
+- Solo la portada ocupa la pantalla completa; el resto de secciones tienen la altura de su contenido
+  (forzar pantalla completa dejaba huecos vacíos).
+- Una tarjeta de juego que va sola en su fila usa la variante horizontal (`GameCard` con `wide`);
+  la entrada más reciente del devlog ocupa toda la fila (`PostCard` con `featured`).
 
 ## Tipografía
 
-- **Títulos:** Marcellus (local, `font-display: swap`), con `text-wrap: balance`.
+- **Títulos:** Marcellus (local, `font-display: swap`), con `text-wrap: balance`. Solo en títulos: el menú va en Inter 500.
 - **Cuerpo:** Inter (variable, incluida en el proyecto vía `@fontsource-variable/inter`, licencia OFL), interlineado 1.6. Combinación tomada de la skill (`Classic Elegant`: serif elegante para títulos + Inter para cuerpo). En ja/zh/ko/hi/ar se usa la fuente del sistema, porque Inter no incluye esas escrituras.
 - **Medida:** el texto largo se limita a 60–68ch (`.prose`, `.lead`).
 - **Escala única** (tokens `--fs-*` en `src/assets/main.css`), fluida entre móvil y escritorio: label 13px · small 14px · body 16→17px · lead 17→20px · h3 19→22px · h2 23→36px · h1 28→48px · display 31→58px. No usar tamaños sueltos en los componentes.

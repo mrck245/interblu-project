@@ -6,6 +6,8 @@ defineProps({
   game: { type: Object, required: true },
   // Nivel del título según la página, para no saltar niveles (h1 → h3)
   headingLevel: { type: Number, default: 3 },
+  // Horizontal (imagen al lado del texto): para cuando el juego va solo en su fila
+  wide: { type: Boolean, default: false },
 })
 </script>
 
@@ -13,7 +15,7 @@ defineProps({
   <RouterLink
     :to="localePath(`/juegos/${game.slug}`)"
     class="game-card"
-    :class="game.theme && `theme-${game.theme}`"
+    :class="[game.theme && `theme-${game.theme}`, { 'game-card--wide': wide }]"
   >
     <div class="game-card__media">
       <picture>
@@ -54,15 +56,11 @@ defineProps({
   color: inherit;
   transition:
     transform var(--dur) var(--ease-out),
-    box-shadow var(--dur) var(--ease-out);
+    border-color var(--dur) var(--ease-out);
 }
 .game-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 16px 32px rgb(0 20 30 / 0.3);
-}
-/* Con tema propio, el borde se ilumina con el color del tema al pasar el ratón */
-.game-card:hover {
-  border-color: var(--border-strong);
+  border-color: var(--border-strong); /* con tema propio, se ilumina con su color */
 }
 
 .game-card__media {
@@ -85,5 +83,23 @@ defineProps({
 .game-card__body p {
   margin: 0;
   color: var(--text-muted);
+}
+.game-card--wide {
+  grid-column: 1 / -1; /* ocupa toda la fila de la cuadrícula */
+}
+.game-card--wide .game-card__body {
+  align-self: center;
+}
+@media (min-width: 720px) {
+  .game-card--wide {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+  }
+  .game-card--wide .game-card__body {
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+  }
+  .game-card--wide .game-card__title {
+    font-size: var(--fs-h2);
+  }
 }
 </style>

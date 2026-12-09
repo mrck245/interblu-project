@@ -20,7 +20,7 @@ watchEffect(() => {
 <template>
   <NotFoundView v-if="!post" />
 
-  <div v-else class="tono-pagina" :class="postTheme(post) ?? 'tone-updates'">
+  <div v-else class="tono-pagina" :class="postTheme(post)">
     <!-- Paleta del panel de su juego o de software (ver MASTER.md, Superficies) -->
     <article class="container post">
       <RouterLink :to="localePath('/devlog')" class="back"

@@ -117,8 +117,8 @@ function closeMenu() {
   border-radius: 999px;
   color: var(--text);
   text-decoration: none;
-  font-family: var(--font-display);
-  font-size: clamp(1.0625rem, 0.95rem + 0.3vw, 1.2rem); /* 17 → 19px */
+  font-size: var(--fs-body);
+  font-weight: 500;
   min-height: 44px;
   display: inline-flex;
   align-items: center;

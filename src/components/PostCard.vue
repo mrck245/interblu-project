@@ -10,6 +10,8 @@ const props = defineProps({
   headingLevel: { type: Number, default: 3 },
   // Colores y etiqueta del juego o la herramienta (sobra en la ficha del propio juego)
   showProject: { type: Boolean, default: true },
+  // La entrada más reciente de la lista: ocupa toda la fila, con el título más grande
+  featured: { type: Boolean, default: false },
 })
 
 const project = computed(() =>
@@ -21,7 +23,7 @@ const project = computed(() =>
   <RouterLink
     :to="localePath(`/devlog/${post.slug}`)"
     class="post-card"
-    :class="project && `post-${project.slug}`"
+    :class="[project && `post-${project.slug}`, { 'post-card--featured': featured }]"
   >
     <time v-if="post.date" :datetime="post.date.toISOString().slice(0, 10)">
       {{ post.dateLabel }}
@@ -80,5 +82,17 @@ p {
 .post-card__more {
   font-weight: 600;
   color: var(--heading);
+}
+.post-card--featured {
+  grid-column: 1 / -1;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+}
+.post-card--featured .post-card__title {
+  font-size: var(--fs-h2);
+  max-width: 28ch;
+}
+.post-card--featured p {
+  font-size: var(--fs-lead);
+  max-width: 60ch;
 }
 </style>

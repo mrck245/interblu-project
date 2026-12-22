@@ -95,6 +95,8 @@ const asset = (prefix) => {
 }
 const gameImage = { tulips: asset('meadow'), 'foreign-waltz': asset('title') }
 const defaultImage = gameImage.tulips
+// Entradas de herramientas con su propia imagen (estática, en public/devlog/)
+const toolImage = { tike: `${SITE}/devlog/tike.webp` }
 
 // ---------- rutas ----------
 
@@ -130,7 +132,7 @@ const pages = [
         title: `${meta.title} · ${t(c, 'brand')}`,
         headline: meta.title,
         description: meta.summary || t(c, 'meta.description'),
-        image: game ? gameImage[game.slug] : null,
+        image: game ? gameImage[game.slug] : (toolImage[meta.tool] ?? null),
         type: 'post',
         date: meta.date,
       }

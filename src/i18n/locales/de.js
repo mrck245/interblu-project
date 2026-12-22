@@ -66,6 +66,7 @@ export default {
     title: 'Werkzeuge für Kreative',
     lead: 'Software von Interblü für alle, die Videospiele, digitale Kunst und andere Projekte erschaffen.',
     open: '{title} öffnen',
+    followDevlog: 'Die Entwicklung verfolgen',
   },
   game: {
     back: 'Alle Spiele',
@@ -169,6 +170,19 @@ export default {
         'Pixelatto: das Wort „Pixel“ in sechs Schriften, in der Originalschriftart und als Pixel-Art',
       demoAlt:
         'Umwandlung einer Schriftart in Pixelatto, vom Klick auf „Konvertieren“ bis zum Ergebnis',
+    },
+    tike: {
+      localTitle: '',
+      summary:
+        'Schreib-App für Android, gedacht für die Erzählung in Videospielen und für alle, die schreiben. Sie speichert den Text auf dem Telefon, berechnet Statistiken pro Abschnitt und exportiert nach Markdown, Word und PDF.',
+      features: [
+        'Für Android, auf Spanisch und Englisch',
+        'Der Text verlässt das Telefon nicht: keine Cloud, keine Synchronisierung',
+        'Reiner Text: Jeder Abschnitt ist eine .md-Datei',
+        'Statistiken und Stileindrücke pro Abschnitt',
+        'Export nach Markdown, Word und PDF',
+      ],
+      coverAlt: 'Tike: das Logo mit dem weißen Tintenfisch auf tannengrünem Hintergrund',
     },
   },
 }

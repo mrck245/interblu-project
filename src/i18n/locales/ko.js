@@ -66,6 +66,7 @@ export default {
     title: '크리에이터를 위한 도구',
     lead: '게임, 디지털 아트 등 다양한 프로젝트를 만드는 분들을 위한 인터블루의 소프트웨어입니다.',
     open: '{title} 열기',
+    followDevlog: '개발 소식 보기',
   },
   game: {
     back: '전체 게임',
@@ -164,6 +165,19 @@ export default {
       ],
       coverAlt: 'Pixelatto: 여섯 가지 문자로 쓴 “픽셀”을 원본 글꼴과 픽셀 아트로 보여 주는 화면',
       demoAlt: 'Pixelatto에서 글꼴을 변환해 결과가 나오기까지의 과정',
+    },
+    tike: {
+      localTitle: '',
+      summary:
+        'Android용 글쓰기 앱으로, 게임 서사를 비롯해 글을 쓰는 모든 사람을 위해 만들고 있습니다. 텍스트를 휴대폰에 저장하고, 섹션별 통계를 계산하며, Markdown, Word, PDF로 내보낼 수 있습니다.',
+      features: [
+        'Android용, 스페인어와 영어 지원',
+        '텍스트가 휴대폰 밖으로 나가지 않습니다: 클라우드도 동기화도 없음',
+        '일반 텍스트: 각 섹션이 .md 파일',
+        '섹션별 통계와 문체 인상',
+        'Markdown, Word, PDF로 내보내기',
+      ],
+      coverAlt: 'Tike: 짙은 녹색 배경 위의 흰색 오징어 로고',
     },
   },
 }

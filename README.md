@@ -39,7 +39,8 @@ Aquí va el texto en **Markdown**.
 ```
 
 `game` es opcional: si coincide con el `slug` de un juego, la entrada aparece en la página de ese juego.
-Para una herramienta, usa `tool` (por ejemplo, `tool: pixelatto`): la tarjeta toma sus colores y su etiqueta.
+Para una herramienta, usa `tool` (por ejemplo, `tool: pixelatto` o `tool: tike`): la tarjeta toma su etiqueta y la entrada,
+el color indicado en `tone` de la herramienta (`src/data/tools.js`; las clases `.tone-<tone>` están en `main.css`).
 Las imágenes para las entradas van en `public/devlog/` y se usan como `![descripción](/devlog/imagen.png)`.
 
 ### Nuevo juego o cambios en uno existente
@@ -52,8 +53,10 @@ Las imágenes para las entradas van en `public/devlog/` y se usan como `![descri
 ### Nueva herramienta de software
 
 - Datos fijos (imagen, estado, enlace): `src/data/tools.js`. La imagen va en `src/assets/tools/<slug>/`.
+  `url` es opcional: mientras una herramienta no esté publicada, la ficha muestra «Seguir el desarrollo» y enlaza a su
+  entrada del devlog (`devlog`: nombre del archivo sin `.md`).
 - Textos: en `src/i18n/locales/<idioma>.js`, dentro de `toolsData.<slug>`, en los 10 idiomas.
-- El inicio muestra la primera de la lista; `/software` las muestra todas.
+- El inicio muestra la primera de la lista (Pixelatto); `/software` las muestra todas.
 
 ### Textos del sitio y traducciones
 

@@ -1,5 +1,5 @@
 <script setup>
-import { t } from '@/i18n'
+import { t, localePath } from '@/i18n'
 
 // `tool` debe venir ya traducida con localizeTool() (src/data/tools.js)
 defineProps({
@@ -23,9 +23,12 @@ defineProps({
         <li v-for="f in tool.features" :key="f">{{ f }}</li>
       </ul>
       <div class="tool__actions">
-        <a :href="tool.url" target="_blank" rel="noopener" class="btn">{{
+        <a v-if="tool.url" :href="tool.url" target="_blank" rel="noopener" class="btn">{{
           t('software.open', { title: tool.title })
         }}</a>
+        <RouterLink v-else-if="tool.devlog" :to="localePath(`/devlog/${tool.devlog}`)" class="btn">{{
+          t('software.followDevlog')
+        }}</RouterLink>
         <slot name="actions" />
       </div>
     </div>

@@ -65,6 +65,7 @@ export default {
     title: '创作者工具',
     lead: '互花为游戏、数字艺术及其他项目的创作者开发的软件。',
     open: '打开 {title}',
+    followDevlog: '关注开发进展',
   },
   game: {
     back: '全部游戏',
@@ -156,6 +157,19 @@ export default {
       ],
       coverAlt: 'Pixelatto：用六种文字书写的“像素”，分别以原字体和像素字体显示',
       demoAlt: '在 Pixelatto 中转换字体，从点击转换到显示结果',
+    },
+    tike: {
+      localTitle: '',
+      summary:
+        '一款 Android 写作应用，面向游戏叙事创作者和所有写作的人。文本保存在手机中，按章节统计数据，并可导出为 Markdown、Word 和 PDF。',
+      features: [
+        '适用于 Android，支持西班牙语和英语',
+        '文本不会离开手机：没有云端，也不同步',
+        '纯文本：每个章节都是一个 .md 文件',
+        '按章节提供统计数据和文风印象',
+        '导出为 Markdown、Word 和 PDF',
+      ],
+      coverAlt: 'Tike：深绿色背景上的白色鱿鱼标志',
     },
   },
 }

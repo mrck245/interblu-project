@@ -18,6 +18,7 @@ import { computed, reactive } from 'vue'
 import { marked } from 'marked'
 import { locale, formatDate, DEFAULT_LOCALE } from '@/i18n'
 import { getGame } from '@/data/games'
+import { getTool } from '@/data/tools'
 
 const spanishFiles = import.meta.glob('../content/devlog/es/*.md', {
   query: '?raw',
@@ -98,7 +99,7 @@ export const posts = computed(() => {
 
 /** Clase de color de una entrada: la paleta de la ficha de su juego o de la página de software. */
 export function postTheme(post) {
-  if (post?.tool) return 'tone-software'
+  if (post?.tool) return `tone-${getTool(post.tool)?.tone ?? 'software'}`
   const theme = getGame(post?.game)?.theme
   return theme ? `theme-${theme}` : null
 }

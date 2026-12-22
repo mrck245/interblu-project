@@ -55,6 +55,10 @@
   --post-pixelatto-badge: var(--software-bg); /* con el nombre en verde */
   --pixelatto-green: #3ddc84;
 
+  /* Tike: el verde abeto de su logo · texto blanco 7.0:1 */
+  --tike-bg: #4a5d57;
+  --tike-badge: #2f3d38; /* etiquetas dentro de sus páginas */
+
   /* Efecto "foco" del inicio */
   --dur-spotlight: 700ms;
   --spotlight-dim: rgb(
@@ -274,8 +278,16 @@ a {
 .tone-software .badge {
   background: var(--software-badge);
 }
+/* Entradas de Tike: el verde abeto de su logo */
+.tone-tike {
+  background: var(--tike-bg);
+}
+.tone-tike .badge {
+  background: var(--tike-badge);
+}
 /* Sobre fondos oscuros el azul marino no se ve: la espiral toma el color del texto */
 .tone-software,
+.tone-tike,
 .theme-tulips {
   --ornament: currentColor;
 }
@@ -294,6 +306,10 @@ a {
 .post-pixelatto .badge {
   background: var(--post-pixelatto-badge);
   color: var(--pixelatto-green);
+}
+.post-tike .badge {
+  background: var(--tike-bg);
+  color: var(--white);
 }
 
 /* ---------- Efecto "foco" (inicio) ----------
@@ -503,7 +519,7 @@ a {
   margin: 1.5rem 0;
 }
 /* imágenes con el mismo fondo que la página */
-:is(.tone-software, .theme-tulips) .prose img {
+:is(.tone-software, .tone-tike, .theme-tulips) .prose img {
   border: 1px solid var(--border);
 }
 .prose blockquote {
@@ -517,4 +533,7 @@ a {
   padding: 0.1em 0.35em;
   border-radius: 4px;
   font-size: 0.9em;
+}
+.tone-tike .prose code {
+  background: var(--tike-badge);
 }

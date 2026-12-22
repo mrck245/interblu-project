@@ -66,6 +66,7 @@ export default {
     title: 'Outils pour les créateurs',
     lead: 'Les logiciels d’Interblü pour celles et ceux qui créent des jeux vidéo, de l’art numérique et d’autres projets.',
     open: 'Ouvrir {title}',
+    followDevlog: 'Suivre le développement',
   },
   game: {
     back: 'Tous les jeux',
@@ -168,6 +169,19 @@ export default {
       coverAlt:
         'Pixelatto : le mot « pixel » en six écritures, dans sa police d’origine et en pixel art',
       demoAlt: 'Conversion d’une police dans Pixelatto, du bouton « Convertir » au résultat',
+    },
+    tike: {
+      localTitle: '',
+      summary:
+        'Application d’écriture pour Android, conçue pour la narration de jeux vidéo et pour toute personne qui écrit. Elle garde le texte sur le téléphone, calcule des statistiques par section et exporte en Markdown, Word et PDF.',
+      features: [
+        'Pour Android, en espagnol et en anglais',
+        'Le texte ne quitte pas le téléphone : ni cloud, ni synchronisation',
+        'Texte brut : chaque section est un fichier .md',
+        'Statistiques et impressions de style par section',
+        'Export en Markdown, Word et PDF',
+      ],
+      coverAlt: 'Tike : le logo du calmar blanc sur un fond vert sapin',
     },
   },
 }

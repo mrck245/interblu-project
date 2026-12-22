@@ -131,6 +131,11 @@ const themeClass = computed(() => {
   background: var(--software-bg);
   border-top: 1px solid rgb(255 255 255 / 0.12);
 }
+/* Footer de las entradas de Tike */
+.footer.tone-tike {
+  background: var(--tike-bg);
+  border-top: 1px solid rgb(255 255 255 / 0.12);
+}
 
 /* Footer con el tema de TULIPS (solo en su ficha): negro, texto blanco, hover morado.
    El icono blanco sobre morado da 3.3:1, suficiente para iconos (mínimo 3:1). */

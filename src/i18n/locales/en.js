@@ -66,6 +66,7 @@ export default {
     title: 'Tools for creators',
     lead: 'Software by Interblü for people who make video games, digital art and other projects.',
     open: 'Open {title}',
+    followDevlog: 'Follow the development',
   },
   game: {
     back: 'All games',
@@ -165,6 +166,19 @@ export default {
       ],
       coverAlt: 'Pixelatto: the word “pixel” in six scripts, in its original font and in pixel art',
       demoAlt: 'Converting a font in Pixelatto, from the “Convert” button to the result',
+    },
+    tike: {
+      localTitle: '',
+      summary:
+        'A writing app for Android, designed for video game narrative and for anyone who writes. It keeps the text on the phone, calculates statistics for each section and exports to Markdown, Word and PDF.',
+      features: [
+        'For Android, in Spanish and English',
+        'The text never leaves the phone: no cloud, no sync',
+        'Plain text: each section is a .md file',
+        'Statistics and style impressions for each section',
+        'Export to Markdown, Word and PDF',
+      ],
+      coverAlt: 'Tike: the white squid logo on a spruce green background',
     },
   },
 }

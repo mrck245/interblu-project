@@ -66,6 +66,7 @@ export default {
     title: 'Ferramentas para criadores',
     lead: 'Software da Interblü para quem cria videogames, arte digital e outros projetos.',
     open: 'Abrir {title}',
+    followDevlog: 'Acompanhar o desenvolvimento',
   },
   game: {
     back: 'Todos os jogos',
@@ -164,6 +165,19 @@ export default {
       ],
       coverAlt: 'Pixelatto: a palavra “pixel” em seis escritas, na fonte original e em pixel art',
       demoAlt: 'Conversão de uma fonte no Pixelatto, do botão “Converter” ao resultado',
+    },
+    tike: {
+      localTitle: '',
+      summary:
+        'Aplicativo de escrita para Android, pensado para a narrativa de jogos e para qualquer pessoa que escreva. Guarda o texto no celular, calcula estatísticas por seção e exporta para Markdown, Word e PDF.',
+      features: [
+        'Para Android, em espanhol e inglês',
+        'O texto não sai do celular: sem nuvem e sem sincronização',
+        'Texto simples: cada seção é um arquivo .md',
+        'Estatísticas e impressões de estilo por seção',
+        'Exportação para Markdown, Word e PDF',
+      ],
+      coverAlt: 'Tike: o logo da lula branca sobre um fundo verde-abeto',
     },
   },
 }

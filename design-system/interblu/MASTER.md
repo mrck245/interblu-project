@@ -68,10 +68,10 @@ y las tarjetas pastel por proyecto (`--post-tulips`, `--post-pixelatto`). Se ve�
 - Todas las secciones del inicio y la lista del devlog usan `--bg` con tarjetas `--surface`, separadas por espacio
   y una línea fina (`.section + .section`).
 - Cada proyecto se distingue **solo por su etiqueta** en las tarjetas del devlog (clases `.post-<slug>`):
-  TULIPS en negro con texto lila, Pixelatto en `--software-bg` con texto verde, Tike en `--tike-bg` (`#4a5d57`,
+  TULIPS en negro con texto lila, Pixelatto en `--pixelatto-bg` (`#110d22`) con texto verde, Tike en `--tike-bg` (`#4a5d57`,
   el verde abeto de su logo) con texto blanco.
 - Se mantienen los temas propios en sus páginas: la ficha de cada juego (`theme-<juego>`), la página de software
-  y las entradas de cada proyecto (`tone-software`, `tone-tike`), y el efecto "foco" de TULIPS en el inicio.
+  y las entradas de cada proyecto (`tone-pixelatto`, `tone-tike`), y el efecto "foco" de TULIPS en el inicio.
 - Solo la portada ocupa la pantalla completa; el resto de secciones tienen la altura de su contenido
   (forzar pantalla completa dejaba huecos vacíos).
 - Una tarjeta de juego que va sola en su fila usa la variante horizontal (`GameCard` con `wide`);

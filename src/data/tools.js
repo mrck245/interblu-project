@@ -19,7 +19,7 @@ export const tools = [
     slug: 'pixelatto',
     title: 'Pixelatto',
     status: 'available', // clave de common.statuses
-    tone: 'software', // clase .tone-<tone> de sus entradas del devlog (main.css)
+    tone: 'pixelatto', // clase .tone-<tone> de sus entradas del devlog (main.css)
     // Animaciones WebP; las `...Still` son las versiones fijas para "reducir movimiento"
     cover: pixelattoCover,
     coverStill: pixelattoCoverStill,

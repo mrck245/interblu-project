@@ -46,13 +46,17 @@
   --tulips-surface: #141414; /* tarjetas dentro del tema */
   --tulips-surface-hover: #1f1f1f;
 
-  /* Página de software: el fondo de Pixelatto · texto blanco 18.9:1 */
-  --software-bg: #110d22;
-  --software-badge: #3b3170; /* etiquetas (el azul marino no se distingue de este fondo) */
+  /* Página de software: el azul marino del logo de Interblü · texto blanco 13.6:1 */
+  --software-bg: var(--navy);
+  --software-badge: var(--teal); /* etiquetas · texto blanco 4.6:1 */
+
+  /* Entradas de Pixelatto: su fondo · texto blanco 18.9:1 */
+  --pixelatto-bg: #110d22;
+  --pixelatto-badge: #3b3170; /* etiquetas (el azul marino no se distingue de este fondo) */
 
   /* Etiquetas de proyecto en las tarjetas del devlog: los colores de cada proyecto */
   --post-tulips-badge: var(--tulips-black); /* con el nombre en lila 6.3:1 */
-  --post-pixelatto-badge: var(--software-bg); /* con el nombre en verde */
+  --post-pixelatto-badge: var(--pixelatto-bg); /* con el nombre en verde */
   --pixelatto-green: #3ddc84;
 
   /* Tike: el verde abeto de su logo · texto blanco 7.0:1 */
@@ -278,6 +282,13 @@ a {
 .tone-software .badge {
   background: var(--software-badge);
 }
+/* Entradas de Pixelatto: el morado oscuro de su herramienta */
+.tone-pixelatto {
+  background: var(--pixelatto-bg);
+}
+.tone-pixelatto .badge {
+  background: var(--pixelatto-badge);
+}
 /* Entradas de Tike: el verde abeto de su logo */
 .tone-tike {
   background: var(--tike-bg);
@@ -287,6 +298,7 @@ a {
 }
 /* Sobre fondos oscuros el azul marino no se ve: la espiral toma el color del texto */
 .tone-software,
+.tone-pixelatto,
 .tone-tike,
 .theme-tulips {
   --ornament: currentColor;
@@ -519,7 +531,7 @@ a {
   margin: 1.5rem 0;
 }
 /* imágenes con el mismo fondo que la página */
-:is(.tone-software, .tone-tike, .theme-tulips) .prose img {
+:is(.tone-software, .tone-pixelatto, .tone-tike, .theme-tulips) .prose img {
   border: 1px solid var(--border);
 }
 .prose blockquote {

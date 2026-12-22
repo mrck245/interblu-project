@@ -131,6 +131,11 @@ const themeClass = computed(() => {
   background: var(--software-bg);
   border-top: 1px solid rgb(255 255 255 / 0.12);
 }
+/* Footer de las entradas de Pixelatto */
+.footer.tone-pixelatto {
+  background: var(--pixelatto-bg);
+  border-top: 1px solid rgb(255 255 255 / 0.12);
+}
 /* Footer de las entradas de Tike */
 .footer.tone-tike {
   background: var(--tike-bg);

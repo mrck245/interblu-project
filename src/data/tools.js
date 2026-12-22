@@ -12,6 +12,7 @@ import pixelattoCoverStill from '@/assets/tools/pixelatto/cover.webp'
 import pixelattoDemo from '@/assets/tools/pixelatto/demo.webp'
 import pixelattoDemoStill from '@/assets/tools/pixelatto/demo-still.webp'
 import tikeCover from '@/assets/tools/tike/cover.webp'
+import tikeDemo from '@/assets/tools/tike/demo.webp'
 
 export const tools = [
   {
@@ -33,7 +34,9 @@ export const tools = [
     status: 'inDevelopment',
     tone: 'tike',
     cover: tikeCover,
-    coverStill: tikeCover, // la portada no se mueve
+    coverStill: tikeCover, // la portada y las pantallas no se mueven
+    demo: tikeDemo, // cuatro pantallas de la app
+    demoStill: tikeDemo,
     // Sin `url` todavía: la ficha enlaza a su entrada del devlog (slug del archivo .md)
     devlog: '2026-12-22-tike',
   },

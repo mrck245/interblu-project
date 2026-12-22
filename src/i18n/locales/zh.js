@@ -170,6 +170,7 @@ export default {
         '导出为 Markdown、Word 和 PDF',
       ],
       coverAlt: 'Tike：深绿色背景上的白色鱿鱼标志',
+      demoAlt: '手机上的 Tike：编辑器、统计、深色主题和外观设置',
     },
   },
 }

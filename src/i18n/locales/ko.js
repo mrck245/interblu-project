@@ -178,6 +178,7 @@ export default {
         'Markdown, Word, PDF로 내보내기',
       ],
       coverAlt: 'Tike: 짙은 녹색 배경 위의 흰색 오징어 로고',
+      demoAlt: '휴대폰 속 Tike: 편집기, 통계, 어두운 테마, 외관 설정',
     },
   },
 }

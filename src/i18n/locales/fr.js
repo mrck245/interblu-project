@@ -182,6 +182,7 @@ export default {
         'Export en Markdown, Word et PDF',
       ],
       coverAlt: 'Tike : le logo du calmar blanc sur un fond vert sapin',
+      demoAlt: 'Tike sur un téléphone : l’éditeur, les statistiques, le thème sombre et les réglages d’apparence',
     },
   },
 }

@@ -179,6 +179,7 @@ export default {
         'Markdown、Word、PDFへの書き出し',
       ],
       coverAlt: 'Tike：深緑色の背景に白いイカのロゴ',
+      demoAlt: 'スマートフォン上のTike：エディタ、統計、ダークテーマ、外観の設定',
     },
   },
 }

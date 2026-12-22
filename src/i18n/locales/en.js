@@ -179,6 +179,7 @@ export default {
         'Export to Markdown, Word and PDF',
       ],
       coverAlt: 'Tike: the white squid logo on a spruce green background',
+      demoAlt: 'Tike on a phone: the editor, the statistics, the dark theme and the appearance settings',
     },
   },
 }

@@ -183,6 +183,7 @@ export default {
         'Export nach Markdown, Word und PDF',
       ],
       coverAlt: 'Tike: das Logo mit dem weißen Tintenfisch auf tannengrünem Hintergrund',
+      demoAlt: 'Tike auf dem Telefon: der Editor, die Statistiken, das dunkle Design und die Darstellungseinstellungen',
     },
   },
 }

@@ -186,6 +186,7 @@ export default {
         'Exportación a Markdown, Word y PDF',
       ],
       coverAlt: 'Tike: el logo del calamar blanco sobre un fondo verde abeto',
+      demoAlt: 'Tike en el teléfono: el editor, las estadísticas, el tema oscuro y los ajustes de apariencia',
     },
   },
 }

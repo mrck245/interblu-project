@@ -178,6 +178,7 @@ export default {
         'Exportação para Markdown, Word e PDF',
       ],
       coverAlt: 'Tike: o logo da lula branca sobre um fundo verde-abeto',
+      demoAlt: 'Tike no celular: o editor, as estatísticas, o tema escuro e os ajustes de aparência',
     },
   },
 }
